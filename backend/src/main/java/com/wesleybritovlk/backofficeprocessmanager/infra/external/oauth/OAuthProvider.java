@@ -11,6 +11,7 @@ import org.springframework.web.client.RestTemplate;
 
 import lombok.RequiredArgsConstructor;
 import lombok.val;
+import lombok.extern.slf4j.Slf4j;
 
 public interface OAuthProvider {
     OAuthProvider.Provider getProvider();
@@ -22,6 +23,7 @@ public interface OAuthProvider {
     }
 }
 
+@Slf4j
 @Component
 @RequiredArgsConstructor
 class GoogleOAuthProvider implements OAuthProvider {
@@ -37,17 +39,24 @@ class GoogleOAuthProvider implements OAuthProvider {
 
     @Override
     public boolean validateAccessToken(String accessToken, String userEmail) {
-        val response = restTemplate.getForEntity(userInfoUri + "?access_token={accessToken}", Map.class, accessToken);
-        if (response.getStatusCode().is2xxSuccessful()) {
-            val body = response.getBody();
-            if (body != null && userEmail.equals(body.get("email"))) {
-                return true;
+        try {
+            val response = restTemplate.getForEntity(userInfoUri + "?access_token={accessToken}", Map.class,
+                    accessToken);
+            if (response.getStatusCode().is2xxSuccessful()) {
+                val body = response.getBody();
+                if (body != null && userEmail.equals(body.get("email"))) {
+                    return true;
+                }
             }
+            return false;
+        } catch (Exception e) {
+            log.error("Failed to validate access token for Google, error: {}", e.getMessage());
+            return false;
         }
-        return false;
     }
 }
 
+@Slf4j
 @Component
 @RequiredArgsConstructor
 class MicrosoftOAuthProvider implements OAuthProvider {
@@ -63,15 +72,20 @@ class MicrosoftOAuthProvider implements OAuthProvider {
 
     @Override
     public boolean validateAccessToken(String accessToken, String userEmail) {
-        val headers = new HttpHeaders();
-        headers.setBearerAuth(accessToken);
-        val response = restTemplate.exchange(userInfoUri, HttpMethod.GET, new HttpEntity<>(headers), Map.class);
-        if (response.getStatusCode().is2xxSuccessful()) {
-            val body = response.getBody();
-            if (body != null && userEmail.equals(body.get("mail"))) {
-                return true;
+        try {
+            val headers = new HttpHeaders();
+            headers.setBearerAuth(accessToken);
+            val response = restTemplate.exchange(userInfoUri, HttpMethod.GET, new HttpEntity<>(headers), Map.class);
+            if (response.getStatusCode().is2xxSuccessful()) {
+                val body = response.getBody();
+                if (body != null && userEmail.equals(body.get("mail"))) {
+                    return true;
+                }
             }
+            return false;
+        } catch (Exception e) {
+            log.error("Failed to validate access token for Microsoft, error: {}", e.getMessage());
+            return false;
         }
-        return false;
     }
 }
