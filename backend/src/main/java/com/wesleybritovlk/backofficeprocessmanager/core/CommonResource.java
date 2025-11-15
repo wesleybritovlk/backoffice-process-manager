@@ -3,6 +3,7 @@ package com.wesleybritovlk.backofficeprocessmanager.core;
 import java.util.AbstractMap.SimpleEntry;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Function;
 
 import org.springframework.data.domain.Page;
 
@@ -57,6 +58,19 @@ public interface CommonResource {
     public static <K, V> Map<K, V> hashMap(SimpleEntry<K, V>... entries) {
         Map<K, V> map = new HashMap<>();
         for (SimpleEntry<K, V> entry : entries) {
+            map.putIfAbsent(entry.getKey(), entry.getValue());
+        }
+        return map;
+    }
+
+    public static <K, V> SimpleEntry<K, Function<K, V>> entryFn(K key, Function<K, V> valueFn) {
+        return new SimpleEntry<>(key, valueFn);
+    }
+
+    @SafeVarargs
+    public static <K, V> Map<K, Function<K, V>> hashMapFn(SimpleEntry<K, Function<K, V>>... entries) {
+        Map<K, Function<K, V>> map = new HashMap<>();
+        for (SimpleEntry<K, Function<K, V>> entry : entries) {
             map.putIfAbsent(entry.getKey(), entry.getValue());
         }
         return map;
