@@ -1,1 +1,66 @@
-<p>public-home works!</p>
+<div class="home">
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Sistema de Gerenciamento de Processos</h1>
+      <p>Plataforma completa para gerenciar processos e chamados internos. Crie, acompanhe e colabore com toda a equipe em um único lugar.</p>
+      <div class="stats">
+        @for (stat of stats; track $index) {
+          <div class="stat">
+            <div class="stat-icon" [class]="stat.color">
+              <app-icon [icon]="stat.icon" [alt]="stat.label" [size]="'24'" />
+            </div>
+            <div class="stat-value">{{ stat.value }}</div>
+            <div class="stat-label">{{ stat.label }}</div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="features-header">
+      <h2>Funcionalidades Principais</h2>
+      <p>Todas as ferramentas necessárias para gerenciar seus processos de forma eficiente</p>
+    </div>
+    <div class="features-grid">
+      @for (feature of features; track $index) {
+        <div class="feature">
+          <div class="feature-icon">
+            <app-icon [icon]="feature.icon" [alt]="feature.title" [size]="'24'" />
+          </div>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="workflow">
+    <div class="workflow-header">
+      <h2>Como Funciona</h2>
+      <p>Fluxo de trabalho simples e intuitivo para gerenciar processos</p>
+    </div>
+    <div class="workflow-grid">
+      @for (step of workflow; let i = $index; track $index) {
+        <div class="workflow-step">
+          <div class="workflow-icon">
+            <app-icon [icon]="step.icon" [alt]="step.title" [size]="'32'" />
+          </div>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.description }}</p>
+          @if (i < workflow.length - 1) {
+            <div class="workflow-line"></div>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="cta-content">
+      <h2>Pronto para começar?</h2>
+      <p>Organize seus processos e melhore a produtividade da sua equipe</p>
+      <a routerLink="/entrar">Acessar Sistema</a>
+    </div>
+  </section>
+</div>
