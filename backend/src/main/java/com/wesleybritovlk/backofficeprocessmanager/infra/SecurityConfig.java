@@ -52,7 +52,7 @@ public class SecurityConfig {
             "/",
             "/api/v1/auth/login",
             "/api/v1/auth/register",
-            "/api/v1/auth/authenticate",
+            "/api/v1/auth/social",
             "/swagger-ui/**",
             "/v3/api-docs/**"
     };
@@ -97,6 +97,8 @@ public class SecurityConfig {
     private void authenticatedRoutes(
             AuthorizeHttpRequestsConfigurer<HttpSecurity>.AuthorizationManagerRequestMatcherRegistry requests) {
         requests.requestMatchers(HttpMethod.GET, "/api/v1/auth/refresh").hasAnyAuthority("USER");
+        requests.requestMatchers("/api/v1/processes/**").hasAnyAuthority("USER");
+        requests.requestMatchers("/api/v1/comments/**").hasAnyAuthority("USER");
     }
 
     @Bean

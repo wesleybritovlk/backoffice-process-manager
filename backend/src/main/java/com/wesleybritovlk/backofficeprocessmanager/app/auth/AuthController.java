@@ -25,7 +25,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.val;
 
-@Tag(name = "Auth", description = "Authentication operations")
+@Tag(name = "Auth", description = "Operations for user authentication")
 public interface AuthController {
     @Operation(summary = "Login a user")
     @ApiResponse(responseCode = "200", description = "Successful user login", content = @Content(schemaProperties = {
