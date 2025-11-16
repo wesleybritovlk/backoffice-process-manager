@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '../../services/api/auth.service';
 
 @Component({
@@ -9,7 +9,9 @@ import { AuthService } from '../../services/api/auth.service';
   styleUrl: './auth-callback.page.scss'
 })
 export class AuthCallbackPage implements OnInit {
-  constructor(readonly route: ActivatedRoute, readonly auth: AuthService) { }
+  constructor(
+    readonly route: ActivatedRoute, readonly auth: AuthService, readonly router: Router
+  ) { }
 
   ngOnInit(): void {
     const provider = this.route.snapshot.paramMap.get('provider');
@@ -28,7 +30,7 @@ export class AuthCallbackPage implements OnInit {
             window.opener.postMessage({ type: 'SOCIAL_AUTH_SUCCESS' }, window.location.origin);
             window.close();
           } else {
-            window.location.href = '/';
+            this.router.navigate(['/backoffice']);
           }
         },
         error: err => console.error('Erro ao autenticar', err)

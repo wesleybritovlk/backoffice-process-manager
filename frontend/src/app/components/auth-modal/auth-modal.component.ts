@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../../services/api/auth.service';
+import { Router } from '@angular/router';
+import { ModalService } from '../../services/modal.service';
 
 @Component({
   selector: 'app-auth-modal',
@@ -8,14 +10,17 @@ import { AuthService } from '../../services/api/auth.service';
   styleUrl: './auth-modal.component.scss'
 })
 export class AuthModalComponent implements OnInit {
-  constructor(readonly auth: AuthService) { }
+  constructor(
+    readonly auth: AuthService, readonly router: Router, readonly modalService: ModalService
+  ) { }
 
   ngOnInit(): void {
     window.addEventListener('message', (event) => {
       if (event.origin !== window.location.origin) return;
 
       if (event.data?.type === 'SOCIAL_AUTH_SUCCESS') {
-        window.location.reload();
+        this.modalService.close('auth');
+        this.router.navigate(['/backoffice']);
       }
     });
   }
