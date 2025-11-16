@@ -1,6 +1,7 @@
 package com.wesleybritovlk.backofficeprocessmanager.app.user;
 
 import java.util.Optional;
+import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -14,6 +15,10 @@ public interface UserPolicy {
     UserResponse.Auth createAuth(UserRequest.Auth request);
 
     Optional<UserResponse.Auth> getAuth(String email);
+
+    Optional<UserResponse.User> getUserBySubject(String subject);
+
+    Optional<UserResponse.User> getUserById(UUID id);
 }
 
 @Slf4j
@@ -41,5 +46,17 @@ class UserPolicyImpl implements UserPolicy {
     public Optional<UserResponse.Auth> getAuth(String email) {
         log.info("Retrieving User auth with email: {}", email);
         return repository.findByDeletedAtIsNullAndEmail(email).map(mapper::toResponse);
+    }
+
+    @Override
+    public Optional<UserResponse.User> getUserBySubject(String subject) {
+        log.info("Retrieving User with subject: {}", subject);
+        return repository.findByDeletedAtIsNullAndEmail(subject).map(mapper::toUserResponse);
+    }
+
+    @Override
+    public Optional<UserResponse.User> getUserById(UUID id) {
+        log.info("Retrieving User with ID: {}", id);
+        return repository.findByIdAndDeletedAtIsNull(id).map(mapper::toUserResponse);
     }
 }
