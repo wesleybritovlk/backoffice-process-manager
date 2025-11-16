@@ -1,9 +1,7 @@
 package com.wesleybritovlk.backofficeprocessmanager.app.auth;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 import java.util.Map;
 
@@ -12,6 +10,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
+
+import com.wesleybritovlk.backofficeprocessmanager.infra.external.oauth.OAuthProvider;
 
 class AuthControllerTest {
 
@@ -26,7 +26,12 @@ class AuthControllerTest {
 
     @Test
     void shouldLoginAndReturnOkResponse() {
-        AuthRequest request = new AuthRequest("User Test", "user@test.com", "secret123", null, null);
+        AuthRequest.SignUp request = new AuthRequest.SignUp(
+                "User Test",
+                "user@test.com",
+                "secret123",
+                null,
+                null);
         AuthResponse authResponse = new AuthResponse("token123", 1800L);
 
         when(service.login(request)).thenReturn(authResponse);
@@ -41,7 +46,12 @@ class AuthControllerTest {
 
     @Test
     void shouldRegisterAndReturnCreatedResponse() {
-        AuthRequest request = new AuthRequest("User Test", "user@test.com", "secret123", null, null);
+        AuthRequest.SignUp request = new AuthRequest.SignUp(
+                "User Test",
+                "user@test.com",
+                "secret123",
+                null,
+                null);
         AuthResponse authResponse = new AuthResponse("token456", 1800L);
 
         when(service.register(request)).thenReturn(authResponse);
@@ -56,17 +66,19 @@ class AuthControllerTest {
 
     @Test
     void shouldAuthenticateAndReturnOkResponse() {
-        AuthRequest request = new AuthRequest("User Test", "user@test.com", "secret123", null, null);
+        AuthRequest.Social request = new AuthRequest.Social(
+                OAuthProvider.Provider.GOOGLE,
+                "social-token-123");
         AuthResponse authResponse = new AuthResponse("token789", 1800L);
 
-        when(service.authenticate(request)).thenReturn(authResponse);
+        when(service.socialAuthenticate(request)).thenReturn(authResponse);
 
-        ResponseEntity<Map<String, Object>> response = controller.authenticate(request);
+        ResponseEntity<Map<String, Object>> response = controller.socialAuthenticate(request);
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertEquals("Success user authentication", response.getBody().get("message"));
         assertEquals(authResponse, response.getBody().get("data"));
-        verify(service).authenticate(request);
+        verify(service).socialAuthenticate(request);
     }
 
     @Test
@@ -82,4 +94,19 @@ class AuthControllerTest {
         assertEquals(authResponse, response.getBody().get("data"));
         verify(service).refresh(authentication);
     }
+
+    @Test
+    void shouldGenerateSocialUrlAndReturnOkResponse() {
+        String callbackUrl = "http://localhost:8080/callback";
+        String expectedUrl = "https://oauth.provider.com?client_id=abc&redirect_uri=http://localhost:8080/callback";
+
+        when(service.socialUrl(OAuthProvider.Provider.GOOGLE, callbackUrl)).thenReturn(expectedUrl);
+
+        ResponseEntity<Map<String, Object>> response = controller.socialUrl(OAuthProvider.Provider.GOOGLE, callbackUrl);
+
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals(expectedUrl, response.getBody().get("data"));
+        verify(service).socialUrl(OAuthProvider.Provider.GOOGLE, callbackUrl);
+    }
+
 }

@@ -1,23 +1,26 @@
 package com.wesleybritovlk.backofficeprocessmanager.app.auth;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.anyMap;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.when;
 
 import java.util.Optional;
-import java.util.Map;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mock;
 import org.mockito.InjectMocks;
+import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.wesleybritovlk.backofficeprocessmanager.app.user.UserPolicy;
+import com.wesleybritovlk.backofficeprocessmanager.app.user.UserRequest;
 import com.wesleybritovlk.backofficeprocessmanager.app.user.UserResponse;
 import com.wesleybritovlk.backofficeprocessmanager.infra.external.oauth.OAuthProvider;
 import com.wesleybritovlk.backofficeprocessmanager.infra.external.oauth.OAuthService;
@@ -45,13 +48,13 @@ class AuthServiceTest {
 
     @Test
     void login_withValidPassword_shouldReturnToken() {
-        var request = new AuthRequest("John Doe", "john@example.com", "password123", null, null);
-        var auth = new UserResponse.Auth("john@example.com", "encodedPass");
+        var request = new AuthRequest.SignUp("User Test", "user@test.com", "password123", null, null);
+        var auth = new UserResponse.Auth("user@test.com", "encodedPass");
 
-        when(userPolicy.getAuth("john@example.com")).thenReturn(Optional.of(auth));
+        when(userPolicy.getAuth("user@test.com")).thenReturn(Optional.of(auth));
         when(passwordEncoder.matches("password123", "encodedPass")).thenReturn(true);
-        when(tokenHelper.generateToken(eq("john@example.com"), anyMap()))
-            .thenReturn(new AuthResponse("token123", 1800L));
+        when(tokenHelper.generateToken(eq("user@test.com"), anyMap()))
+                .thenReturn(new AuthResponse("token123", 1800L));
 
         var response = authService.login(request);
 
@@ -60,10 +63,10 @@ class AuthServiceTest {
 
     @Test
     void login_withInvalidPassword_shouldThrowUnauthorized() {
-        var request = new AuthRequest("John Doe", "john@example.com", "wrongPass", null, null);
-        var auth = new UserResponse.Auth("john@example.com", "encodedPass");
+        var request = new AuthRequest.SignUp("User Test", "user@test.com", "wrongPass", null, null);
+        var auth = new UserResponse.Auth("user@test.com", "encodedPass");
 
-        when(userPolicy.getAuth("john@example.com")).thenReturn(Optional.of(auth));
+        when(userPolicy.getAuth("user@test.com")).thenReturn(Optional.of(auth));
         when(passwordEncoder.matches("wrongPass", "encodedPass")).thenReturn(false);
 
         assertThrows(ResponseStatusException.class, () -> authService.login(request));
@@ -71,16 +74,16 @@ class AuthServiceTest {
 
     @Test
     void register_withValidData_shouldReturnToken() {
-        var request = new AuthRequest("John Doe", "john@example.com", "password123", null, null);
-        var userReq = new com.wesleybritovlk.backofficeprocessmanager.app.user.UserRequest.Auth(
-                "john@example.com", "encodedPass", "John Doe", null);
-        var auth = new UserResponse.Auth("john@example.com", "encodedPass");
+        var request = new AuthRequest.SignUp("User Test", "user@test.com", "password123", null, null);
+        var userReq = new UserRequest.Auth(
+                "user@test.com", "encodedPass", "User Test", null);
+        var auth = new UserResponse.Auth("user@test.com", "encodedPass");
 
         when(passwordEncoder.encode("password123")).thenReturn("encodedPass");
         when(mapper.toUserRequest(request, "encodedPass")).thenReturn(userReq);
         when(userPolicy.createAuth(userReq)).thenReturn(auth);
-        when(tokenHelper.generateToken(eq("john@example.com"), anyMap()))
-            .thenReturn(new AuthResponse("token123", 1800L));
+        when(tokenHelper.generateToken(eq("user@test.com"), anyMap()))
+                .thenReturn(new AuthResponse("token123", 1800L));
 
         var response = authService.register(request);
 
@@ -88,19 +91,48 @@ class AuthServiceTest {
     }
 
     @Test
-    void authenticate_withValidProvider_shouldLoginIfUserExists() {
-        var request = new AuthRequest("John Doe", "john@example.com", "token", null, OAuthProvider.Provider.GOOGLE);
-        var auth = new UserResponse.Auth("john@example.com", "encodedPass");
+    void register_withoutFullName_shouldThrowBadRequest() {
+        var request = new AuthRequest.SignUp(null, "user@test.com", "password123", null, null);
+        assertThrows(ResponseStatusException.class, () -> authService.register(request));
+    }
 
-        when(oauthService.validate(OAuthProvider.Provider.GOOGLE, "token", "john@example.com")).thenReturn(true);
-        when(userPolicy.getAuth("john@example.com")).thenReturn(Optional.of(auth));
+    @Test
+    void socialUrl_shouldReturnGeneratedUrl() {
+        when(oauthService.generateUrl(OAuthProvider.Provider.GOOGLE, "http://callback"))
+                .thenReturn("http://oauth.google.com");
+
+        var response = authService.socialUrl(OAuthProvider.Provider.GOOGLE, "http://callback");
+
+        assertEquals("http://oauth.google.com", response);
+    }
+
+    @Test
+    void socialAuthenticate_withValidProvider_shouldLoginIfUserExists() {
+        var socialRequest = new AuthRequest.Social(OAuthProvider.Provider.GOOGLE, "token123");
+        var userInfo = new OAuthProvider.UserInfo("id1", "user@test.com", "User Test", null,
+                OAuthProvider.Provider.GOOGLE);
+        var signUpRequest = new AuthRequest.SignUp("User Test", "user@test.com", "id1", null,
+                OAuthProvider.Provider.GOOGLE);
+        var auth = new UserResponse.Auth("user@test.com", "encodedPass");
+
+        when(oauthService.getUserInfo(OAuthProvider.Provider.GOOGLE, "token123")).thenReturn(Optional.of(userInfo));
+        when(mapper.toSignUpRequest(userInfo)).thenReturn(signUpRequest);
+        when(userPolicy.getAuth("user@test.com")).thenReturn(Optional.of(auth));
         when(passwordEncoder.matches(anyString(), anyString())).thenReturn(true);
-        when(tokenHelper.generateToken(eq("john@example.com"), anyMap()))
-            .thenReturn(new AuthResponse("token123", 1800L));
+        when(tokenHelper.generateToken(eq("user@test.com"), anyMap()))
+                .thenReturn(new AuthResponse("token123", 1800L));
 
-        var response = authService.authenticate(request);
+        var response = authService.socialAuthenticate(socialRequest);
 
         assertEquals("token123", response.accessToken());
+    }
+
+    @Test
+    void socialAuthenticate_withInvalidToken_shouldThrowUnauthorized() {
+        var socialRequest = new AuthRequest.Social(OAuthProvider.Provider.GOOGLE, "badToken");
+        when(oauthService.getUserInfo(OAuthProvider.Provider.GOOGLE, "badToken")).thenReturn(Optional.empty());
+
+        assertThrows(ResponseStatusException.class, () -> authService.socialAuthenticate(socialRequest));
     }
 
     @Test
@@ -108,17 +140,28 @@ class AuthServiceTest {
         var jwt = Jwt.withTokenValue("jwt")
                 .header("alg", "HS256")
                 .claim("scope", "USER")
-                .subject("john@example.com")
+                .subject("user@test.com")
                 .build();
         var authentication = new JwtAuthenticationToken(jwt);
 
-        var auth = new UserResponse.Auth("john@example.com", "encodedPass");
-        when(userPolicy.getAuth("john@example.com")).thenReturn(Optional.of(auth));
-        when(tokenHelper.generateToken(eq("john@example.com"), anyMap()))
-            .thenReturn(new AuthResponse("newToken", 1800L));
+        var auth = new UserResponse.Auth("user@test.com", "encodedPass");
+        when(userPolicy.getAuth("user@test.com")).thenReturn(Optional.of(auth));
+        when(tokenHelper.generateToken(eq("user@test.com"), anyMap()))
+                .thenReturn(new AuthResponse("newToken", 1800L));
 
         var response = authService.refresh(authentication);
 
         assertEquals("newToken", response.accessToken());
+    }
+
+    @Test
+    void refresh_withoutScope_shouldThrowUnauthorized() {
+        var jwt = Jwt.withTokenValue("jwt")
+                .header("alg", "HS256")
+                .subject("user@test.com")
+                .build();
+        var authentication = new JwtAuthenticationToken(jwt);
+
+        assertThrows(ResponseStatusException.class, () -> authService.refresh(authentication));
     }
 }
