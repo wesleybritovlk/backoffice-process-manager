@@ -12,6 +12,7 @@ import org.springframework.web.server.ResponseStatusException;
 import com.wesleybritovlk.backofficeprocessmanager.app.user.UserPolicy;
 import com.wesleybritovlk.backofficeprocessmanager.app.user.UserResponse;
 import com.wesleybritovlk.backofficeprocessmanager.core.CommonResource;
+import com.wesleybritovlk.backofficeprocessmanager.infra.external.oauth.OAuthProvider;
 import com.wesleybritovlk.backofficeprocessmanager.infra.external.oauth.OAuthService;
 
 import lombok.RequiredArgsConstructor;
@@ -19,11 +20,13 @@ import lombok.val;
 import lombok.extern.slf4j.Slf4j;
 
 public interface AuthService {
-    AuthResponse login(AuthRequest request);
+    AuthResponse login(AuthRequest.SignUp request);
 
-    AuthResponse register(AuthRequest request);
+    AuthResponse register(AuthRequest.SignUp request);
 
-    AuthResponse authenticate(AuthRequest request);
+    String socialUrl(OAuthProvider.Provider provider, String callbackUrl);
+
+    AuthResponse socialAuthenticate(AuthRequest.Social request);
 
     AuthResponse refresh(JwtAuthenticationToken authentication);
 }
@@ -42,7 +45,7 @@ class AuthServiceImpl implements AuthService {
             .hashMap(CommonResource.entry("scope", "USER"));
 
     @Override
-    public AuthResponse login(AuthRequest request) {
+    public AuthResponse login(AuthRequest.SignUp request) {
         try {
             val auth = userPolicy.getAuth(request.email())
                     .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED,
@@ -66,7 +69,7 @@ class AuthServiceImpl implements AuthService {
     }
 
     @Override
-    public AuthResponse register(AuthRequest request) {
+    public AuthResponse register(AuthRequest.SignUp request) {
         if (request.fullName() == null) {
             log.error("Fullname is required for registration");
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Fullname is required for registration");
@@ -81,24 +84,30 @@ class AuthServiceImpl implements AuthService {
     }
 
     @Override
-    public AuthResponse authenticate(AuthRequest request) {
+    public String socialUrl(OAuthProvider.Provider provider, String callbackUrl) {
+        return oauthService.generateUrl(provider, callbackUrl);
+    }
+
+    @Override
+    public AuthResponse socialAuthenticate(AuthRequest.Social request) {
         log.info("Processing social login/register request for provider: {}",
                 request.provider() != null ? request.provider().name() : "null");
         if (request.provider() == null) {
             log.error("Provider not specified or invalid for social authentication.");
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Provider not specified");
         }
-        val validateAccessToken = oauthService.validate(request.provider(), request.password(), request.email());
-        if (!validateAccessToken) {
+        val oauthUserInfo = oauthService.getUserInfo(request.provider(), request.token());
+        if (oauthUserInfo.isEmpty()) {
             log.error("Failed access token validation for provider: {}", request.provider().name());
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, HttpStatus.UNAUTHORIZED.getReasonPhrase());
         }
-        if (userPolicy.getAuth(request.email()).isPresent()) {
-            log.info("User already exists with email: {}, proceeding with login", request.email());
-            return login(request);
+        val signUpRequest = mapper.toSignUpRequest(oauthUserInfo.get());
+        if (userPolicy.getAuth(signUpRequest.email()).isPresent()) {
+            log.info("User already exists with email: {}, proceeding with login", signUpRequest.email());
+            return login(signUpRequest);
         }
         log.info("Registering new user with provider: {}", request.provider().name());
-        return register(request);
+        return register(signUpRequest);
     }
 
     private String resolveSubjectByScope(String scope, String subject) {
