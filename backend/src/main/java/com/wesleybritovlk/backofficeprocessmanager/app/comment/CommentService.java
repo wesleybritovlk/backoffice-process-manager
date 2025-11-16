@@ -25,7 +25,7 @@ public interface CommentService {
         CommentResponse.Comment create(JwtAuthenticationToken authentication, UUID processId,
                         CommentRequest.Create request);
 
-        CommentResponse.Comment getOne(UUID commentId);
+        CommentResponse.Comment getOne(JwtAuthenticationToken authentication, UUID commentId);
 
         Page<CommentResponse.Comment> getAll(CommentRequest.Page request);
 
@@ -63,8 +63,14 @@ class CommentServiceImpl implements CommentService {
         }
 
         @Override
-        public CommentResponse.Comment getOne(UUID commentId) {
+        @Transactional
+        public CommentResponse.Comment getOne(JwtAuthenticationToken authentication, UUID commentId) {
                 log.info("Retrieving comment with ID: {}", commentId);
+                val jwt = authentication.getToken();
+                val subject = jwt.getSubject();
+                val user = userPolicy.getUserBySubject(subject)
+                                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED,
+                                                "User not found"));
                 val entity = repository.findByIdAndDeletedAtIsNull(commentId)
                                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
                                                 "Comment with ID " + commentId + " does not exist."));
@@ -75,6 +81,9 @@ class CommentServiceImpl implements CommentService {
                                 .map(u -> u.fullName())
                                 .orElse(null);
                 log.info("Comment retrieved with ID: {}", entity.getId());
+                val updated = repository.updateSeenAt(entity.getId(), user.id());
+                if (updated > 0)
+                        log.info("Updated seenAt for comment ID: {} by user ID: {}", entity.getId(), user.id());
                 return mapper.toResponse(entity, createdByName, repliedToName);
         }
 

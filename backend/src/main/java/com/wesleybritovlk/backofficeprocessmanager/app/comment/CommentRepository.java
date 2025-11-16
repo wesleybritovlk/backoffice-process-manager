@@ -20,10 +20,20 @@ public interface CommentRepository extends JpaRepository<CommentEntity, UUID> {
     @Modifying(clearAutomatically = true, flushAutomatically = true)
     @NativeQuery("""
             UPDATE comments
+            SET seen_at = NOW()
+            WHERE id = :commentId
+                AND created_by <> :userId
+                AND deleted_at IS NULL
+            """)
+    int updateSeenAt(UUID commentId, UUID userId);
+
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @NativeQuery("""
+            UPDATE comments
             SET deleted_at = NOW(),
                 updated_at = NOW()
             WHERE id = :commentId
-            AND deleted_at IS NULL
+                AND deleted_at IS NULL
             """)
     int softDelete(UUID commentId);
 }

@@ -39,7 +39,7 @@ public interface ProcessRequest {
             ProcessEnum.Status status,
             ProcessEnum.Urgency urgency,
             String search,
-            Direction direction) {
+            @Schema(example = "DESC") Direction direction) {
 
         public Page {
             page = (page != null && page >= 0) ? page : 0;

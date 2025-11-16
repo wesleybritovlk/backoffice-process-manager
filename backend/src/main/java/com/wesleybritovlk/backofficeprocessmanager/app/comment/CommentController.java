@@ -90,7 +90,7 @@ class CommentControllerImpl implements CommentController {
     @Override
     @GetMapping("{commentId}")
     public ResponseEntity<Map<String, Object>> getOne(JwtAuthenticationToken authentication, @PathVariable UUID commentId) {
-        val response = service.getOne(commentId);
+        val response = service.getOne(authentication, commentId);
         val resource = CommonResource.toData(response);
         return ResponseEntity.ok(resource);
     }
