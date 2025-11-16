@@ -1,14 +1,21 @@
 import { Component } from '@angular/core';
 import { IconComponent } from "../../components/icon/icon.component";
-import { RouterLink } from '@angular/router';
+import { ModalService } from '../../services/modal.service';
 
 @Component({
   selector: 'app-public-home',
-  imports: [IconComponent, RouterLink],
+  imports: [IconComponent],
   templateUrl: './public-home.page.html',
   styleUrl: './public-home.page.scss'
 })
 export class PublicHomePage {
+  constructor(private modalService: ModalService) {
+  }
+
+  openAuthModal() {
+    this.modalService.open('auth');
+  }
+
   features = [
     { icon: 'document-text', title: 'Criar Processos', description: 'Inicie novos processos e chamados de forma rápida e organizada com formulários intuitivos.' },
     { icon: 'message-text', title: 'Comentários e Histórico', description: 'Acompanhe toda a comunicação com histórico completo de interações e atualizações.' },

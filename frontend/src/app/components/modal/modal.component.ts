@@ -1,0 +1,20 @@
+import { CommonModule } from '@angular/common';
+import { Component, input, model } from '@angular/core';
+
+@Component({
+  selector: 'app-modal',
+  imports: [CommonModule],
+  templateUrl: './modal.component.html',
+  styleUrl: './modal.component.scss'
+})
+export class ModalComponent {
+  isModalOpen = model<boolean>(false);
+
+  key = input.required<string>();
+  title = input<string>('');
+  showHeader = input(true);
+
+  close() {
+    this.isModalOpen.set(false);
+  }
+}

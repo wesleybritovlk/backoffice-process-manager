@@ -14,6 +14,11 @@ export const routes: Routes = [
         ])
     },
     {
+        path: 'oauth/:provider',
+        loadComponent: () =>
+            import('./pages/auth-callback/auth-callback.page').then(m => m.AuthCallbackPage)
+    },
+    {
         path: '**',
         loadComponent: () =>
             import('./pages/not-found/not-found.page').then(m => m.NotFoundPage),

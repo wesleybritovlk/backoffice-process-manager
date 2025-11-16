@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PublicHomeComponent } from './public-home.component';
+import { AuthCallbackPage } from './auth-callback.page';
 
-describe('PublicHomeComponent', () => {
-  let component: PublicHomeComponent;
-  let fixture: ComponentFixture<PublicHomeComponent>;
+describe('AuthCallbackPage', () => {
+  let component: AuthCallbackPage;
+  let fixture: ComponentFixture<AuthCallbackPage>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PublicHomeComponent]
+      imports: [AuthCallbackPage]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(PublicHomeComponent);
+    fixture = TestBed.createComponent(AuthCallbackPage);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
