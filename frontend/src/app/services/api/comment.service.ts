@@ -6,7 +6,7 @@ import { Response, ResponsePage } from './common.response';
 
 export interface CreateComment {
   message: string;
-  replied_to: string;
+  replied_to?: string;
 }
 
 export interface UpdateComment {
@@ -18,7 +18,7 @@ export interface CommentParameters {
   page: number;
   size: number;
   direction: Direction;
-  process_id?: string;
+  processId?: string;
 }
 
 export interface CommentResponse {
@@ -32,6 +32,7 @@ export interface CommentResponse {
   seen_at: string;
   created_at: string;
   updated_at: string;
+  its_me: boolean;
 }
 
 @Injectable({

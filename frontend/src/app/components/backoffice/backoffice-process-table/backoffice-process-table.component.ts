@@ -128,7 +128,9 @@ export class BackofficeProcessTableComponent implements OnInit {
   onComment(processId: string) {
     this.selectedProcessId.set(processId);
     setTimeout(() => {
-      this.backofficeCommentModalComponent()?.loadComments();
+      const child = this.backofficeCommentModalComponent();
+      child?.resetComments();
+      child?.loadComments();
       this.modal.visible('comment').set(true);
     })
   }

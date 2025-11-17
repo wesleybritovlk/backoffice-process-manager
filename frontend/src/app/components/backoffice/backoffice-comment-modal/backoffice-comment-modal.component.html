@@ -1,15 +1,39 @@
 <div class="comment-modal">
-  <div class="comment-list" (scroll)="onScroll($event)">
-    @if (hasMore) {
-      <div class="spacer"></div>
+  <div #listRef class="comment-list">
+    @if(isLoading && comments().length === 0) {
+      <div class="spinner"><app-spinner></app-spinner></div>
     }
+    @else {
+      @if (comments().length === 0) {
+        <div class="no-comments">Nenhum comentário encontrado</div>
+      }
+      @else {
+        @for (comment of comments(); track comment.id) {
+          <div class="comment-item" [class.me]="comment.its_me" [class.other]="!comment.its_me">
+            <div class="header">
+              <div class="author">{{ comment.created_by_name }}</div>
+              <div class="actions">
+                <button class="reply" title="Responder" (click)="onReplyComment(comment.id)">
+                  <app-icon icon="reply" size="16" />
+                </button>
+                @if (comment.its_me) {
+                  <button class="delete" title="Apagar" (click)="onDeleteComment(comment.id)">
+                    <app-icon icon="trash" size="16" />
+                  </button>
+                }
+              </div>
+            </div>
+            <div class="message">{{ comment.message }}</div>
+            <div class="timestamp">{{ comment.created_at | date:'short' }}</div>
+          </div>
+        }
 
-    @for (comment of comments(); track comment.id) {
-      <div class="comment-item">
-        <div class="author">{{ comment.created_by_name }}</div>
-        <div class="message">{{ comment.message }}</div>
-        <div class="timestamp">{{ comment.created_at | date:'short' }}</div>
-      </div>
+        @if (hasMore) {
+          <div class="load-more">
+            <button (click)="loadComments()">Mostrar mais</button>
+          </div>
+        }
+      }
     }
   </div>
 

@@ -1,20 +1,23 @@
-import { ModalService } from './../../../services/modal.service';
 import { DatePipe } from '@angular/common';
-import { Component, input, signal } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, input, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommentParameters, CommentResponse, CommentService } from '../../../services/api/comment.service';
 import { ToastService } from '../../../services/toast.service';
+import { IconComponent } from "../../icon/icon.component";
+import { SpinnerComponent } from "../../spinner/spinner.component";
 
 @Component({
   selector: 'app-backoffice-comment-modal',
   templateUrl: './backoffice-comment-modal.component.html',
   styleUrl: './backoffice-comment-modal.component.scss',
   standalone: true,
-  imports: [FormsModule, DatePipe]
+  imports: [FormsModule, DatePipe, IconComponent, SpinnerComponent]
 })
-export class BackofficeCommentModalComponent {
-  comments = signal<CommentResponse[]>([]);
+export class BackofficeCommentModalComponent implements AfterViewInit {
+  listRef = viewChild<ElementRef<HTMLElement>>('listRef');
+  topSentinel = viewChild<ElementRef<HTMLElement>>('topSentinel');
 
+  comments = signal<CommentResponse[]>([]);
   processId = input<string | null>();
 
   page = 0;
@@ -22,56 +25,83 @@ export class BackofficeCommentModalComponent {
   hasMore = true;
   isLoading = false;
   newMessage = '';
+  repliedTo = signal<string | undefined>(undefined);
+
+  private observer?: IntersectionObserver;
 
   constructor(
     private readonly commentService: CommentService,
-    private readonly modalService: ModalService,
     private readonly toastService: ToastService
-  ) {
+  ) { }
+
+  ngAfterViewInit(): void {
+    const listEl = this.listRef()?.nativeElement;
+    const sentinelEl = this.topSentinel()?.nativeElement;
+
+    if (listEl && sentinelEl) {
+      this.observer = new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting && !this.isLoading && this.hasMore) {
+          this.loadComments();
+        }
+      }, { root: listEl, threshold: 0.1 });
+
+      this.observer.observe(sentinelEl);
+    }
   }
 
+  public resetComments() {
+    this.comments.set([]);
+    this.page = 0;
+    this.hasMore = true;
+    this.isLoading = false;
+  }
 
   public loadComments(): void {
     if (this.isLoading || !this.hasMore) return;
-    this.isLoading = true;
     const id = this.processId();
     if (!id) return;
+    this.isLoading = true;
     const params: CommentParameters = {
       page: this.page,
       size: this.size,
       direction: 'DESC',
-      process_id: id
+      processId: id
     };
-
+    const listEl = this.listRef()?.nativeElement;
+    const oldHeight = listEl?.scrollHeight ?? 0;
+    const oldTop = listEl?.scrollTop ?? 0;
     this.commentService.getComments(params).subscribe({
       next: ({ data, is_last }) => {
-        this.comments.update((prev) => [...prev, ...data]);
+        this.comments.update(prev => [...prev, ...data]);
         this.page++;
         this.hasMore = !is_last;
         this.isLoading = false;
+
+        setTimeout(() => {
+          const newHeight = listEl?.scrollHeight ?? oldHeight;
+          if (listEl) listEl.scrollTop = newHeight - oldHeight + oldTop;
+        });
       },
       error: () => {
         this.isLoading = false;
-        this.toastService.error('Erro ao carregar comentários');
+        this.toastService.error('Erro ao carregar comentários');
       }
     });
-  }
-
-  onScroll(event: Event): void {
-    const el = event.target as HTMLElement;
-    if (el.scrollTop === el.scrollHeight - el.clientHeight) {
-      this.loadComments();
-    }
   }
 
   sendComment(): void {
     if (!this.newMessage.trim()) return;
     const id = this.processId();
     if (!id) return;
-    this.commentService.createComment({ message: this.newMessage, replied_to: '' }, id).subscribe({
+    this.commentService.createComment({ message: this.newMessage, replied_to: this.repliedTo() }, id).subscribe({
       next: ({ data }) => {
-        this.comments.update((prev) => [data, ...prev]);
+        this.comments.update(prev => [data, ...prev]);
         this.newMessage = '';
+        this.repliedTo.set(undefined);
+        setTimeout(() => {
+          const el = this.listRef()?.nativeElement;
+          if (el) el.scrollTop = 0;
+        });
         this.toastService.success('Comentário enviado com sucesso!');
       },
       error: (err) => {
@@ -80,7 +110,19 @@ export class BackofficeCommentModalComponent {
     });
   }
 
-  onClose(): void {
-    this.modalService.close('comment');
+  onReplyComment(id: string) {
+    this.repliedTo.set(id);
+  }
+
+  onDeleteComment(id: string) {
+    this.commentService.deleteComment(id).subscribe({
+      next: () => {
+        this.comments.update(prev => prev.filter(c => c.id !== id));
+        this.toastService.success('Comentário excluído com sucesso!');
+      },
+      error: (err) => {
+        this.toastService.error(err.error.message);
+      }
+    });
   }
 }
