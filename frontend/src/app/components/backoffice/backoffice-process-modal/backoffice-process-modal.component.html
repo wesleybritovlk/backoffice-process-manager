@@ -27,12 +27,12 @@
   @if (type() === 'update' && process()) {
   <form [formGroup]="updateForm" (ngSubmit)="onSubmitUpdate()">
     <div class="form-group">
-      <label>Título</label>
+      <label>Título (Somente leitura)</label>
       <div class="readonly">{{ process()?.title }}</div>
     </div>
 
     <div class="form-group">
-      <label>Descrição</label>
+      <label>Descrição (Somente leitura)</label>
       <textarea class="large-text" readonly>{{ process()?.description }}</textarea>
     </div>
 

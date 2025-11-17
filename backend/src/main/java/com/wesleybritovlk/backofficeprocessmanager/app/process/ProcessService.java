@@ -120,7 +120,7 @@ class ProcessServiceImpl implements ProcessService {
         val exists = repository.existsByIdAndDeletedAtIsNullAndStatusIn(processId, statusIn);
         if (!exists) {
             log.error("Process not found or cannot be deleted with ID: {}", processId);
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Process not found or cannot be deleted");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Process not found or cannot be deleted (only OPEN or CANCELLED)");
         }
         val deleted = repository.softDelete(processId, user.id());
         if (deleted == 0) {
