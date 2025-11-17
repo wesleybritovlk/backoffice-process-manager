@@ -40,7 +40,7 @@ export class AuthService {
   constructor() { }
 
   socialUrl(provider: 'GOOGLE' | 'MICROSOFT'): Observable<string> {
-    const callbackUrl = `${window.location.origin}/oauth/${provider.toLowerCase()}`;
+    const callbackUrl = `${globalThis.location.origin}/oauth/${provider.toLowerCase()}`;
     return this.http.get<{ data: string }>(
       `${this.apiUrl}${this.version}${this.path}/social`,
       { params: { provider, callbackUrl } }
