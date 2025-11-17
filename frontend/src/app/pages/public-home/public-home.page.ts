@@ -9,7 +9,7 @@ import { ModalService } from '../../services/modal.service';
   styleUrl: './public-home.page.scss'
 })
 export class PublicHomePage {
-  constructor(private modalService: ModalService) {
+  constructor(private readonly modalService: ModalService) {
   }
 
   openAuthModal() {
