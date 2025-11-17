@@ -46,15 +46,9 @@
         overflow: hidden;
         color: var(--color-background);
 
-        &.info {
-          background: var(--color-info);
-        }
-        &.success {
-          background: var(--color-success);
-        }
-        &.primary {
-          background: var(--color-primary);
-        }
+        &.info { background: var(--color-info); }
+        &.success { background: var(--color-success); }
+        &.primary { background: var(--color-primary); }
 
         img {
           width: 1.5rem;
@@ -241,6 +235,83 @@
 
     &:hover {
       background: var(--color-surface);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: var(--spacing-md) var(--spacing-sm);
+
+    h1 {
+      font-size: var(--font-size-lg);
+    }
+
+    p {
+      font-size: var(--font-size-sm);
+      max-width: 100%;
+    }
+
+    .stats {
+      grid-template-columns: 1fr;
+
+      .stat-value {
+        font-size: var(--font-size-lg);
+      }
+    }
+  }
+
+  .features {
+    padding: var(--spacing-md) var(--spacing-sm);
+
+    .features-header h2 {
+      font-size: var(--font-size-base);
+    }
+
+    .features-header p {
+      font-size: var(--font-size-xs);
+      max-width: 100%;
+    }
+
+    .features-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .workflow {
+    padding: var(--spacing-md) var(--spacing-sm);
+
+    .workflow-header h2 {
+      font-size: var(--font-size-base);
+    }
+
+    .workflow-header p {
+      font-size: var(--font-size-xs);
+      max-width: 100%;
+    }
+
+    .workflow-grid {
+      grid-template-columns: 1fr;
+
+      .workflow-step .workflow-line {
+        display: none;
+      }
+    }
+  }
+
+  .cta {
+    padding: var(--spacing-md) var(--spacing-sm);
+
+    h2 {
+      font-size: var(--font-size-base);
+    }
+
+    p {
+      font-size: var(--font-size-xs);
+    }
+
+    button {
+      width: 100%;
     }
   }
 }

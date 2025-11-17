@@ -13,7 +13,7 @@
       <div class="header">
         <div class="author">{{ comment.created_by_name }}</div>
         <div class="actions">
-          <button class="reply" title="Responder" (click)="onReplyComment(comment.id)">
+          <button class="reply" [class.active]="comment.id === repliedTo()" title="Responder" (click)="onReplyComment(comment)">
             <app-icon icon="reply" size="16" />
           </button>
           @if (comment.its_me) {
@@ -32,7 +32,6 @@
       <div class="timestamp">{{ comment.created_at | date:'short' }}</div>
     </div>
     }
-
     @if (hasMore) {
     <div class="load-more">
       <button (click)="loadComments()">Mostrar mais</button>
@@ -43,18 +42,19 @@
   </div>
 
   <form class="comment-form" (submit)="sendComment()">
-    <input type="text" [(ngModel)]="newMessage" placeholder="Escreva um comentário..." name="message" required />
+    @if (repliedToName()) {
+    <div class="replying">
+      Respondendo a {{ repliedToName() }}
+    </div>
+    }
+    <textarea [(ngModel)]="newMessage" placeholder="Escreva um comentário..." name="message" required></textarea>
     <button type="submit">Enviar</button>
   </form>
 </div>
-<app-modal
-  [key]="'confirm-del-comment'"
-  [title]="'Confirmar remoção'"
-  [showHeader]="true"
+
+<app-modal [key]="'confirm-del-comment'" [title]="'Confirmar remoção'" [showHeader]="true"
   [isModalOpen]="modal.visible('confirm-del-comment')()"
-  (isModalOpenChange)="modal.visible('confirm-del-comment').set($event)"
-  size="sm"
->
+  (isModalOpenChange)="modal.visible('confirm-del-comment').set($event)" size="sm">
   <div class="confirm-content">
     <p>Tem certeza que deseja remover esse comentário?</p>
     <div class="modal-actions">

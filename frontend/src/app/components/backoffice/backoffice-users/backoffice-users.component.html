@@ -1,0 +1,39 @@
+<div class="users-page">
+  <div class="users-content">
+    @if (isLoading()) {
+    <div class="spinner"><app-spinner></app-spinner></div>
+    }
+    @else {
+    @if (users().length === 0) {
+    <div class="no-users">Nenhum usuário encontrado</div>
+    }
+    @else {
+    <div class="user-list">
+      @for (user of users(); track user.id) {
+      <div class="user-card" [class.me]="user.its_me">
+        <div class="user-avatar">
+          @if (!user.image_url) { <app-icon icon="user" size="50"></app-icon> }
+          @else { <img [src]="user.image_url" alt="{{ user.full_name }}" /> }
+        </div>
+        <div class="user-info">
+          <h3>{{ user.full_name }}</h3>
+          <p>{{ user.email }}</p>
+          <small>Criado em {{ user.created_at | date:'short' }}</small>
+        </div>
+      </div>
+      }
+    </div>
+    }
+    }
+  </div>
+
+  <div class="pagination">
+    <button (click)="goToPreviousPage()" [disabled]="currentPage() === 0">
+      <app-icon icon="arrow-left" size="20"></app-icon>
+    </button>
+    <span>Página {{ currentPage() + 1 }} de {{ totalPages() }}</span>
+    <button (click)="goToNextPage()" [disabled]="currentPage() >= totalPages() - 1">
+      <app-icon icon="arrow-right" size="20"></app-icon>
+    </button>
+  </div>
+</div>

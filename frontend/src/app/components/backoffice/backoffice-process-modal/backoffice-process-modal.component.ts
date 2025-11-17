@@ -34,13 +34,11 @@ export class BackofficeProcessModalComponent {
       title: ['', Validators.required],
       description: [''],
       urgency: [null],
-      expires_at: [null]
     });
 
     this.updateForm = this.fb.group({
       status: ['OPEN', Validators.required],
       urgency: [null],
-      expires_at: [null]
     });
   }
 
@@ -53,7 +51,6 @@ export class BackofficeProcessModalComponent {
         this.updateForm.patchValue({
           status: data.status,
           urgency: data.urgency ?? null,
-          expires_at: data.expires_at ?? null
         });
       }
     });
@@ -84,7 +81,6 @@ export class BackofficeProcessModalComponent {
       id: this.processId()!,
       status: this.updateForm.value.status,
       urgency: this.updateForm.value.urgency ?? undefined,
-      expires_at: this.updateForm.value.expires_at ?? undefined
     };
     this.processService.updateProcess(body).subscribe({
       next: () => {

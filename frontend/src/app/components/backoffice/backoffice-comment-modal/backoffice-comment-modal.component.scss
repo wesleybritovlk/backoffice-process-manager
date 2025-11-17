@@ -95,8 +95,21 @@
         color: var(--color-error);
       }
 
-      .reply:hover {
-        color: var(--color-success);
+      .reply {
+        color: var(--color-text-secondary);
+        transition: color 0.2s ease;
+
+        &:hover {
+          color: var(--color-success);
+        }
+
+        &:active {
+          color: var(--color-success);
+        }
+
+        &.active {
+          color: var(--color-success);
+        }
       }
     }
   }
@@ -136,17 +149,33 @@
 }
 
 .comment-form {
+  position: relative;
   display: flex;
+  align-items: flex-end;
   padding: var(--spacing-md);
   border-top: 1px solid var(--color-text-secondary);
   gap: var(--spacing-sm);
 
-  input {
+  .replying {
+    position: absolute;
+    top: -1rem;
+    left: 1rem;
+    font-size: var(--font-size-xs);
+    color: var(--color-success);
+    background: var(--color-surface);
+    padding: var(--spacing-xs);
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--color-text-secondary);
+  }
+
+  textarea {
     flex: 1;
+    resize: none;
     padding: var(--spacing-sm);
     border-radius: var(--border-radius-lg);
     border: 1px solid var(--color-text-secondary);
     font-size: var(--font-size-sm);
+    min-height: 2.5rem;
   }
 
   button {
@@ -155,6 +184,7 @@
     color: #fff;
     border: none;
     cursor: pointer;
+    flex-shrink: 0;
   }
 }
 

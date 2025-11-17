@@ -29,6 +29,7 @@ export class BackofficeCommentModalComponent implements AfterViewInit {
   isLoading = false;
   newMessage = '';
   repliedTo = signal<string | undefined>(undefined);
+  repliedToName = signal<string | undefined>(undefined);
 
   private observer?: IntersectionObserver;
 
@@ -102,6 +103,7 @@ export class BackofficeCommentModalComponent implements AfterViewInit {
         this.comments.update(prev => [data, ...prev]);
         this.newMessage = '';
         this.repliedTo.set(undefined);
+        this.repliedToName.set(undefined);
         setTimeout(() => {
           const el = this.listRef()?.nativeElement;
           if (el) el.scrollTop = 0;
@@ -114,9 +116,16 @@ export class BackofficeCommentModalComponent implements AfterViewInit {
     });
   }
 
-  onReplyComment(id: string) {
-    this.repliedTo.set(id);
+  onReplyComment(comment: CommentResponse) {
+    if (this.repliedTo() === comment.id) {
+      this.repliedTo.set(undefined);
+      this.repliedToName.set(undefined);
+    } else {
+      this.repliedTo.set(comment.id);
+      this.repliedToName.set(comment.created_by_name);
+    }
   }
+
   openConfirmDelete(comment: CommentResponse) {
     this.selectedComment.set(comment);
     this.modal.visible('confirm-del-comment').set(true);

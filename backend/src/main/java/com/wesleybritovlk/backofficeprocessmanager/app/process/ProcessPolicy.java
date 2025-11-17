@@ -1,5 +1,7 @@
 package com.wesleybritovlk.backofficeprocessmanager.app.process;
 
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -14,6 +16,12 @@ import lombok.extern.slf4j.Slf4j;
 
 public interface ProcessPolicy {
     Optional<ProcessResponse.Process> getProcessById(UUID processId);
+
+    long getCountProcesses();
+
+    long getCountProcessesByDateRange(LocalDate startDate, LocalDate endDate);
+
+    long getCountProcessesByStatus(ProcessEnum.Status status);
 }
 
 @Slf4j
@@ -23,6 +31,8 @@ class ProcessPolicyImpl implements ProcessPolicy {
     private final ProcessRepository repository;
     private final ProcessMapper mapper;
     private final UserPolicy userPolicy;
+
+    private static final ZoneId ZONE = ZoneId.of("America/Sao_Paulo");
 
     @Override
     public Optional<ProcessResponse.Process> getProcessById(UUID processId) {
@@ -37,5 +47,22 @@ class ProcessPolicyImpl implements ProcessPolicy {
             log.info("Process fetched with ID: {}", entity.getId());
             return mapper.toResponse(entity, createdByName, updatedByName);
         });
+    }
+
+    @Override
+    public long getCountProcesses() {
+        return repository.countByDeletedAtIsNull();
+    }
+
+    @Override
+    public long getCountProcessesByDateRange(LocalDate startDate, LocalDate endDate) {
+        val startDateZdt = startDate.atStartOfDay(ZONE);
+        val endDateZdt = endDate.plusDays(1).atStartOfDay(ZONE).minusNanos(1);
+        return repository.countByDeletedAtIsNullAndCreatedAtBetween(startDateZdt, endDateZdt);
+    }
+
+    @Override
+    public long getCountProcessesByStatus(ProcessEnum.Status status) {
+        return repository.countByDeletedAtIsNullAndStatus(status);
     }
 }

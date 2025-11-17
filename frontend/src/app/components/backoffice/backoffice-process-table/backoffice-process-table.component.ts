@@ -1,6 +1,5 @@
-
 import { DatePipe, LowerCasePipe } from '@angular/common';
-import { Component, OnInit, signal, viewChild } from '@angular/core';
+import { Component, OnInit, signal, viewChild, HostListener } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { StatusLabelPipe } from '../../../pipes/status-label.pipe';
 import { UrgencyLabelPipe } from '../../../pipes/urgency-label.pipe';
@@ -24,7 +23,6 @@ export class BackofficeProcessTableComponent implements OnInit {
   backofficeProcessModalComponent = viewChild(BackofficeProcessModalComponent);
   backofficeCommentModalComponent = viewChild(BackofficeCommentModalComponent);
   processes = signal<ProcessResponse[]>([]);
-
   statusFilter: Status | null = null;
   urgencyFilter: Urgency | null = null;
   searchFilter: string = '';
@@ -36,11 +34,10 @@ export class BackofficeProcessTableComponent implements OnInit {
   pageSize = 10;
   isFirstPage = true;
   isLastPage = false;
-
   isLoading = signal<boolean>(false);
-
   selectedProcessId = signal<string | null>(null);
   type: 'create' | 'update' = 'create';
+  isMobile = false;
 
   constructor(
     private readonly processService: ProcessService,
@@ -49,7 +46,23 @@ export class BackofficeProcessTableComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    this.detectMobile();
+    if (this.isMobile) {
+      this.pageSize = 3;
+    }
     this.loadProcesses();
+  }
+
+  @HostListener('window:resize')
+  onResize() {
+    this.detectMobile();
+    if (this.isMobile) {
+      this.pageSize = 3;
+    }
+  }
+
+  detectMobile(): void {
+    this.isMobile = window.innerWidth <= 768;
   }
 
   loadProcesses(): void {
@@ -61,7 +74,6 @@ export class BackofficeProcessTableComponent implements OnInit {
       ...(this.urgencyFilter ? { urgency: this.urgencyFilter } : {}),
       ...(this.searchFilter.trim() ? { search: this.searchFilter.trim() } : {}),
     };
-
     this.isLoading.set(true);
     this.processService.getProcesses(filters).subscribe({
       next: (response) => {
@@ -121,7 +133,6 @@ export class BackofficeProcessTableComponent implements OnInit {
   confirmDelete(): void {
     const processId = this.selectedProcessId();
     if (!processId || this.isLoading()) return;
-
     this.isLoading.set(true);
     this.processService.deleteProcess(processId).subscribe({
       next: () => {

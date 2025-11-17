@@ -5,20 +5,18 @@ import { Direction, UtilsService } from '../utils.service';
 import { Response, ResponsePage } from './common.response';
 
 export type Urgency = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
-export type Status = 'OPEN' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED' | 'EXPIRED';
+export type Status = 'OPEN' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED';
 
 export interface CreateProcess {
   title: string;
   description: string;
   urgency?: Urgency;
-  expires_at?: string;
 }
 
 export interface UpdateProcess {
   id: string;
   status: Status;
   urgency?: Urgency;
-  expires_at?: string;
 }
 
 export interface ProcessParameters {
@@ -40,7 +38,6 @@ export interface ProcessResponse {
   description: string;
   status: Status;
   urgency: Urgency;
-  expires_at: string;
   created_at: string;
   updated_at: string;
 }

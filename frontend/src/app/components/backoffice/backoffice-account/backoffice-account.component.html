@@ -1,0 +1,41 @@
+<div class="account-page">
+    <div class="content">
+        <form (submit)="save()" class="account-form">
+            <div class="form-group">
+                <label>Nome completo</label>
+                <input type="text" [(ngModel)]="fullName" name="fullName" required />
+            </div>
+
+            <div class="form-group">
+                <label>Foto de perfil (apenas JPG)</label>
+                <input type="file" accept=".jpg" (change)="onFileSelected($event)" />
+                @if (imageBase64()) {
+                <img [src]="imageBase64()" alt="Preview" class="preview" />
+                }
+            </div>
+
+            <button type="submit" [disabled]="isLoading()">Salvar alterações</button>
+        </form>
+
+        <div class="delete-section">
+            <button type="button" class="delete-btn" (click)="modal.visible('confirm-del-account').set(true)">
+                Excluir conta
+            </button>
+        </div>
+    </div>
+</div>
+
+<app-modal [key]="'confirm-del-account'" [title]="'Confirmar exclusão'" [showHeader]="true"
+    [isModalOpen]="modal.visible('confirm-del-account')()"
+    (isModalOpenChange)="modal.visible('confirm-del-account').set($event)"
+    >
+    <div class="confirm-content">
+        <p>Tem certeza que deseja excluir sua conta? Essa ação não pode ser desfeita.</p>
+        <div class="modal-actions">
+            <button type="button" (click)="modal.visible('confirm-del-account').set(false)">Cancelar</button>
+            <button type="button" [disabled]="isLoading()" (click)="confirmDelete()">
+                {{ isLoading() ? 'Excluindo...' : 'Excluir' }}
+            </button>
+        </div>
+    </div>
+</app-modal>

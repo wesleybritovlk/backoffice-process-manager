@@ -1,5 +1,7 @@
 package com.wesleybritovlk.backofficeprocessmanager.app.user;
 
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -19,6 +21,10 @@ public interface UserPolicy {
     Optional<UserResponse.User> getUserBySubject(String subject);
 
     Optional<UserResponse.User> getUserById(UUID id);
+
+    long getCountUsers();
+
+    long getCountUsersByDateRange(LocalDate startDate, LocalDate endDate);
 }
 
 @Slf4j
@@ -27,6 +33,8 @@ public interface UserPolicy {
 class UserPolicyImpl implements UserPolicy {
     private final UserRepository repository;
     private final UserMapper mapper;
+
+    private static final ZoneId ZONE = ZoneId.of("America/Sao_Paulo");
 
     @Override
     public UserResponse.Auth createAuth(UserRequest.Auth request) {
@@ -51,12 +59,26 @@ class UserPolicyImpl implements UserPolicy {
     @Override
     public Optional<UserResponse.User> getUserBySubject(String subject) {
         log.info("Retrieving User with subject: {}", subject);
-        return repository.findByDeletedAtIsNullAndEmail(subject).map(mapper::toUserResponse);
+        return repository.findByDeletedAtIsNullAndEmail(subject).map(
+                user -> mapper.toUserResponse(user, false));
     }
 
     @Override
     public Optional<UserResponse.User> getUserById(UUID id) {
         log.info("Retrieving User with ID: {}", id);
-        return repository.findByIdAndDeletedAtIsNull(id).map(mapper::toUserResponse);
+        return repository.findByIdAndDeletedAtIsNull(id).map(
+                user -> mapper.toUserResponse(user, false));
+    }
+
+    @Override
+    public long getCountUsers() {
+        return repository.countByDeletedAtIsNull();
+    }
+
+    @Override
+    public long getCountUsersByDateRange(LocalDate startDate, LocalDate endDate) {
+        val startDateZdt = startDate.atStartOfDay(ZONE);
+        val endDateZdt = endDate.plusDays(1).atStartOfDay(ZONE).minusNanos(1);
+        return repository.countByDeletedAtIsNullAndCreatedAtBetween(startDateZdt, endDateZdt);
     }
 }

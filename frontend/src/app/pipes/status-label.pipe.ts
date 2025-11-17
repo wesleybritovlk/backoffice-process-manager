@@ -9,7 +9,6 @@ export class StatusLabelPipe implements PipeTransform {
             case 'IN_PROGRESS': return 'Em andamento';
             case 'COMPLETED': return 'Concluído';
             case 'CANCELLED': return 'Cancelado';
-            case 'EXPIRED': return 'Expirado';
             default: return value;
         }
     }

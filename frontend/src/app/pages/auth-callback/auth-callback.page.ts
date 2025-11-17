@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '../../services/api/auth.service';
+import { SpinnerComponent } from "../../components/spinner/spinner.component";
 
 @Component({
   selector: 'app-auth-callback',
-  imports: [],
+  imports: [SpinnerComponent],
   templateUrl: './auth-callback.page.html',
   styleUrl: './auth-callback.page.scss'
 })

@@ -99,6 +99,8 @@ public class SecurityConfig {
         requests.requestMatchers(HttpMethod.GET, "/api/v1/auth/refresh").hasAnyAuthority("USER");
         requests.requestMatchers("/api/v1/processes/**").hasAnyAuthority("USER");
         requests.requestMatchers("/api/v1/comments/**").hasAnyAuthority("USER");
+        requests.requestMatchers("/api/v1/users/**").hasAnyAuthority("USER");
+        requests.requestMatchers("/api/v1/dashboard/**").hasAnyAuthority("USER");
     }
 
     @Bean

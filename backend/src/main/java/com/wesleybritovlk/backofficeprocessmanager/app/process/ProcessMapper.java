@@ -1,5 +1,6 @@
 package com.wesleybritovlk.backofficeprocessmanager.app.process;
 
+import java.util.Optional;
 import java.util.UUID;
 
 import org.mapstruct.Mapper;
@@ -24,8 +25,8 @@ interface ProcessMapperHelper {
                 .title(entity.getTitle())
                 .description(entity.getDescription())
                 .status(request.status())
-                .urgency(request.urgency() != null ? request.urgency() : entity.getUrgency())
-                .expiresAt(request.expiresAt() != null ? request.expiresAt() : entity.getExpiresAt())
+                .urgency(Optional.ofNullable(request.urgency()).orElse(entity.getUrgency()))
+                .expiresAt(entity.getExpiresAt())
                 .createdAt(entity.getCreatedAt())
                 .updatedAt(entity.getUpdatedAt())
                 .deletedAt(entity.getDeletedAt())
