@@ -1,0 +1,51 @@
+<aside class="sidebar" [class.collapsed]="collapsed()">
+    <div class="sidebar-header">
+        @if (!collapsed()) {
+        <h1>Backoffice</h1>
+        }
+        <button class="toggle-btn" (click)="toggle.emit()">
+            @if (collapsed()) {
+            <app-icon icon="arrow-right" size="20"></app-icon>
+            }
+            @else {
+            <app-icon icon="arrow-left" size="20"></app-icon>
+            }
+        </button>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a routerLink="/backoffice/inicio" routerLinkActive="active" class="nav-item">
+            <app-icon icon="home" size="20"></app-icon>
+            @if (!collapsed()) {
+            <span>Início</span>
+            }
+        </a>
+        <a routerLink="/backoffice/processos" routerLinkActive="active" class="nav-item">
+            <app-icon icon="document-text" size="20"></app-icon>
+            @if (!collapsed()) {
+            <span>Processos</span>
+            }
+        </a>
+        <a routerLink="/backoffice/colaboradores" routerLinkActive="active" class="nav-item">
+            <app-icon icon="people" size="20"></app-icon>
+            @if (!collapsed()) {
+            <span>colaboradores</span>
+            }
+        </a>
+        <a routerLink="/backoffice/configuracoes" routerLinkActive="active" class="nav-item">
+            <app-icon icon="setting" size="20"></app-icon>
+            @if (!collapsed()) {
+            <span>Configurações</span>
+            }
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <button class="logout" (click)="logout()">
+            <app-icon icon="logout" size="20"></app-icon>
+            @if (!collapsed()) {
+            <span>Sair</span>
+            }
+        </button>
+    </div>
+</aside>
