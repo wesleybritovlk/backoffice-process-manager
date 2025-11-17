@@ -5,13 +5,15 @@ import { CommentParameters, CommentResponse, CommentService } from '../../../ser
 import { ToastService } from '../../../services/toast.service';
 import { IconComponent } from "../../icon/icon.component";
 import { SpinnerComponent } from "../../spinner/spinner.component";
+import { ModalComponent } from "../../modal/modal.component";
+import { ModalService } from '../../../services/modal.service';
 
 @Component({
   selector: 'app-backoffice-comment-modal',
   templateUrl: './backoffice-comment-modal.component.html',
   styleUrl: './backoffice-comment-modal.component.scss',
   standalone: true,
-  imports: [FormsModule, DatePipe, IconComponent, SpinnerComponent]
+  imports: [FormsModule, DatePipe, IconComponent, SpinnerComponent, ModalComponent]
 })
 export class BackofficeCommentModalComponent implements AfterViewInit {
   listRef = viewChild<ElementRef<HTMLElement>>('listRef');
@@ -19,6 +21,7 @@ export class BackofficeCommentModalComponent implements AfterViewInit {
 
   comments = signal<CommentResponse[]>([]);
   processId = input<string | null>();
+  selectedComment = signal<CommentResponse | null>(null);
 
   page = 0;
   size = 10;
@@ -31,7 +34,8 @@ export class BackofficeCommentModalComponent implements AfterViewInit {
 
   constructor(
     private readonly commentService: CommentService,
-    private readonly toastService: ToastService
+    private readonly toastService: ToastService,
+    public readonly modal: ModalService
   ) { }
 
   ngAfterViewInit(): void {
@@ -113,16 +117,29 @@ export class BackofficeCommentModalComponent implements AfterViewInit {
   onReplyComment(id: string) {
     this.repliedTo.set(id);
   }
+  openConfirmDelete(comment: CommentResponse) {
+    this.selectedComment.set(comment);
+    this.modal.visible('confirm-del-comment').set(true);
+  }
 
-  onDeleteComment(id: string) {
-    this.commentService.deleteComment(id).subscribe({
+  confirmDelete(): void {
+    const comment = this.selectedComment();
+    if (!comment || this.isLoading) return;
+
+    this.isLoading = true;
+    this.commentService.deleteComment(comment.id).subscribe({
       next: () => {
-        this.comments.update(prev => prev.filter(c => c.id !== id));
+        this.comments.update(prev => prev.filter(c => c.id !== comment.id));
+        this.modal.visible('confirm-del-comment').set(false);
+        this.selectedComment.set(null);
+        this.isLoading = false;
         this.toastService.success('Comentário excluído com sucesso!');
       },
       error: (err) => {
+        this.isLoading = false;
         this.toastService.error(err.error.message);
       }
     });
   }
+
 }

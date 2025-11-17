@@ -113,14 +113,26 @@ export class BackofficeProcessTableComponent implements OnInit {
     })
   }
 
-  onDelete(processId: string) {
+  openConfirmDelete(processId: string): void {
+    this.selectedProcessId.set(processId);
+    this.modal.visible('confirm-del-process').set(true);
+  }
+
+  confirmDelete(): void {
+    const processId = this.selectedProcessId();
+    if (!processId || this.isLoading()) return;
+
+    this.isLoading.set(true);
     this.processService.deleteProcess(processId).subscribe({
       next: () => {
+        this.isLoading.set(false);
+        this.modal.visible('confirm-del-process').set(false);
+        this.toastService.success('Processo excluído com sucesso!');
         this.loadProcesses();
-        this.toastService.success('Processo excluído com sucesso!');
       },
       error: (err) => {
-        this.toastService.error(err.error.message);
+        this.isLoading.set(false);
+        this.toastService.error(err.error?.message ?? 'Erro ao excluir processo');
       }
     });
   }
