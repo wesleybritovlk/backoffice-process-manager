@@ -1,0 +1,162 @@
+.modal-content {
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius-xl);
+  max-width: 95%;
+  margin: auto;
+  background: var(--color-surface);
+}
+
+.modal-title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+}
+
+.form-group {
+  margin-bottom: var(--spacing-md);
+
+  label {
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    font-weight: 500;
+  }
+
+  input,
+  textarea,
+  select,
+  .readonly {
+    width: 100%;
+    padding: var(--spacing-sm);
+    border: 1px solid var(--color-text-secondary);
+    border-radius: 0.5rem;
+    font-size: var(--font-size-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .readonly {
+    pointer-events: none;
+    user-select: text;
+  }
+
+  textarea.large-text {
+    min-height: 120px;
+    resize: vertical;
+    font-size: var(--font-size-base);
+    line-height: 1.4;
+    overflow-y: auto;
+  }
+
+  textarea[readonly] {
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-text-secondary);
+    border-radius: 0.5rem;
+    padding: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    user-select: text;
+  }
+}
+
+.meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+.meta-badge {
+  background: var(--color-background);
+  border: 1px solid var(--color-text-secondary);
+  border-radius: 0.5rem;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+
+  button {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--border-radius-xl2);
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+
+    &.danger {
+      background: var(--color-error);
+      color: #fff;
+    }
+
+    &.secondary {
+      background: var(--color-surface);
+      color: var(--color-text);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .modal-content {
+    padding: var(--spacing-md);
+    max-width: 100%;
+    border-radius: var(--border-radius-lg);
+  }
+
+  .modal-title {
+    font-size: var(--font-size-base);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .form-group {
+    margin-bottom: var(--spacing-sm);
+
+    label {
+      font-size: var(--font-size-xs);
+    }
+
+    input,
+    textarea,
+    select,
+    .readonly {
+      font-size: var(--font-size-xs);
+      padding: var(--spacing-xs);
+    }
+
+    textarea.large-text {
+      min-height: 100px;
+      font-size: var(--font-size-sm);
+    }
+
+    textarea[readonly] {
+      font-size: var(--font-size-xs);
+      padding: var(--spacing-xs);
+    }
+  }
+
+  .meta-line {
+    gap: var(--spacing-xs);
+    margin-top: var(--spacing-sm);
+  }
+
+  .meta-badge {
+    font-size: var(--font-size-xxs);
+    padding: var(--spacing-xxs) var(--spacing-xs);
+  }
+
+  .modal-actions {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+
+    button {
+      width: 100%;
+      padding: var(--spacing-sm);
+      font-size: var(--font-size-sm);
+    }
+  }
+}

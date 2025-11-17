@@ -1,0 +1,67 @@
+<div class="comment-modal">
+  <div #listRef class="comment-list">
+    @if(isLoading && comments().length === 0) {
+    <div class="spinner"><app-spinner></app-spinner></div>
+    }
+    @else {
+    @if (comments().length === 0) {
+    <div class="no-comments">Nenhum comentário encontrado</div>
+    }
+    @else {
+    @for (comment of comments(); track comment.id) {
+    <div class="comment-item" [class.me]="comment.its_me" [class.other]="!comment.its_me">
+      <div class="header">
+        <div class="author">{{ comment.created_by_name }}</div>
+        <div class="actions">
+          <button class="reply" [class.active]="comment.id === repliedTo()" title="Responder" (click)="onReplyComment(comment)">
+            <app-icon icon="reply" size="16" />
+          </button>
+          @if (comment.its_me) {
+          <button class="delete" title="Apagar" (click)="openConfirmDelete(comment)">
+            <app-icon icon="trash" size="16" />
+          </button>
+          }
+        </div>
+      </div>
+      @if (comment.replied_to && comment.replied_to_name) {
+      <div class="reply-to">
+        <span>Respondendo a {{ comment.replied_to_name }}</span>
+      </div>
+      }
+      <div class="message">{{ comment.message }}</div>
+      <div class="timestamp">{{ comment.created_at | date:'short' }}</div>
+    </div>
+    }
+    @if (hasMore) {
+    <div class="load-more">
+      <button (click)="loadComments()">Mostrar mais</button>
+    </div>
+    }
+    }
+    }
+  </div>
+
+  <form class="comment-form" (submit)="sendComment()">
+    @if (repliedToName()) {
+    <div class="replying">
+      Respondendo a {{ repliedToName() }}
+    </div>
+    }
+    <textarea [(ngModel)]="newMessage" placeholder="Escreva um comentário..." name="message" required></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+</div>
+
+<app-modal [key]="'confirm-del-comment'" [title]="'Confirmar remoção'" [showHeader]="true"
+  [isModalOpen]="modal.visible('confirm-del-comment')()"
+  (isModalOpenChange)="modal.visible('confirm-del-comment').set($event)" size="sm">
+  <div class="confirm-content">
+    <p>Tem certeza que deseja remover esse comentário?</p>
+    <div class="modal-actions">
+      <button type="button" (click)="modal.visible('confirm-del-comment').set(false)">Cancelar</button>
+      <button type="button" [disabled]="isLoading" (click)="confirmDelete()">
+        {{ isLoading ? 'Removendo...' : 'Remover' }}
+      </button>
+    </div>
+  </div>
+</app-modal>

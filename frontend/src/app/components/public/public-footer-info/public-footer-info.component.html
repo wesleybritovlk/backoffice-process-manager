@@ -1,0 +1,12 @@
+<div class="status-container">
+    <div class="status-row">
+        <div class="status-item">
+            <span class="label">API</span>
+            <span class="indicator" [class]="apiStatus() === 'UP' ? 'up' : 'down'"></span>
+        </div>
+        <div class="status-item">
+            <span class="label">Database</span>
+            <span class="indicator" [class]="dbStatus() === 'UP' ? 'up' : 'down'"></span>
+        </div>
+    </div>
+</div>

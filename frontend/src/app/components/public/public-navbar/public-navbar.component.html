@@ -1,0 +1,14 @@
+<nav class="navbar">
+    <a [routerLink]="['/']" class="navbar-brand">
+        Backoffice Process Manager
+    </a>
+    <div class="navbar-links">
+        <a [routerLink]="['/']" routerLinkActive="active" #home="routerLinkActive"
+            [routerLinkActiveOptions]="{ exact: true }" class="navbar-link">
+            Início
+        </a>
+        <a (click)="openAuthModal()" class="navbar-link">
+            Entrar
+        </a>
+    </div>
+</nav>

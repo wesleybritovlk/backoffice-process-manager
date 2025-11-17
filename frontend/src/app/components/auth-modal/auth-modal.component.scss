@@ -1,0 +1,56 @@
+.auth-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  align-items: center;
+}
+
+.auth-button {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: calc(var(--font-size-base) * 1.1);
+  padding: calc(var(--spacing-md) * 1.2) var(--spacing-xl);
+  border: none;
+  border-radius: var(--border-radius-xl);
+  cursor: pointer;
+  min-width: 16rem;
+  justify-content: center;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.auth-button:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 5px 13px rgba(0, 0, 0, 0.15);
+}
+
+.auth-button.google {
+  background-color: #ffffff;
+  color: #1f1f1f;
+  border: 1px solid #dadce0;
+}
+
+.auth-button.google:hover {
+  background-color: #f8f9fa;
+  border-color: #c6c6c6;
+}
+
+.auth-button.microsoft {
+  background-color: #ffffff;
+  color: #5e5e5e;
+  border: 1px solid #e1dfdd;
+}
+
+.auth-button.microsoft:hover {
+  background-color: #f3f2f1;
+  border-color: #c8c6c4;
+}
+
+.auth-button .logo {
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
+}

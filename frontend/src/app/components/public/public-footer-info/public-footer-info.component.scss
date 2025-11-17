@@ -1,0 +1,40 @@
+.status-container {
+  padding: var(--spacing-sm);
+  width: 14rem;
+  background: var(--color-surface);
+  border-radius: var(--border-radius-xl);
+}
+
+.status-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+
+  span.label {
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+  }
+
+  span.indicator {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+  }
+
+  .indicator.up {
+    background: var(--color-success);
+  }
+
+  .indicator.down {
+    background: var(--color-error);
+  }
+}
