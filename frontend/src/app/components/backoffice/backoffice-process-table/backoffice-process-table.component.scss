@@ -90,15 +90,10 @@
     td {
       padding: var(--spacing-lg);
       text-align: center;
-      border-bottom: 1px solid var(--color-text-secondary);
     }
 
     td {
       background: var(--color-background);
-    }
-
-    tbody tr:hover {
-      background: color-mix(in srgb, var(--color-primary) 6%, var(--color-background));
     }
 
     .badge {
