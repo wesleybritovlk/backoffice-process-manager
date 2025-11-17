@@ -51,12 +51,14 @@ class UserPolicyImpl implements UserPolicy {
     @Override
     public Optional<UserResponse.User> getUserBySubject(String subject) {
         log.info("Retrieving User with subject: {}", subject);
-        return repository.findByDeletedAtIsNullAndEmail(subject).map(mapper::toUserResponse);
+        return repository.findByDeletedAtIsNullAndEmail(subject).map(
+                user -> mapper.toUserResponse(user, false));
     }
 
     @Override
     public Optional<UserResponse.User> getUserById(UUID id) {
         log.info("Retrieving User with ID: {}", id);
-        return repository.findByIdAndDeletedAtIsNull(id).map(mapper::toUserResponse);
+        return repository.findByIdAndDeletedAtIsNull(id).map(
+                user -> mapper.toUserResponse(user, false));
     }
 }
