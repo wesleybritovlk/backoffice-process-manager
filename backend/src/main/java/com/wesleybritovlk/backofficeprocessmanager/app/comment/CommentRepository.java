@@ -43,4 +43,10 @@ public interface CommentRepository extends JpaRepository<CommentEntity, UUID> {
                 AND (:processId IS NULL OR process_id = :processId)
             """)
     Page<CommentEntity> findComments(Pageable pageable, UUID processId);
+
+    @NativeQuery("""
+            SELECT created_by FROM comments
+            WHERE id = :commentId
+            """)
+    Optional<UUID> findCreatedByByCommentId(UUID commentId);
 }

@@ -14,6 +14,6 @@ public interface CommentMapper {
     @Mapping(target = "message", source = "request.message")
     CommentEntity toEntity(CommentEntity entity, CommentRequest.Update request);
 
-    CommentResponse.Comment toResponse(CommentEntity entity, String createdByName, String repliedToName);
+    CommentResponse.Comment toResponse(CommentEntity entity, String createdByName, String repliedToName, boolean itsMe);
 
 }

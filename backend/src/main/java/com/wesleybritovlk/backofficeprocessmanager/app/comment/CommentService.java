@@ -27,7 +27,7 @@ public interface CommentService {
 
         CommentResponse.Comment getOne(JwtAuthenticationToken authentication, UUID commentId);
 
-        Page<CommentResponse.Comment> getAll(CommentRequest.Page request);
+        Page<CommentResponse.Comment> getAll(JwtAuthenticationToken authentication, CommentRequest.Page request);
 
         CommentResponse.Comment update(JwtAuthenticationToken authentication, CommentRequest.Update request);
 
@@ -58,8 +58,18 @@ class CommentServiceImpl implements CommentService {
                 log.info("Creating comment with user id: {} for process with ID: {}", user.id(), process.id());
                 var entity = mapper.toEntity(request, user.id(), process.id());
                 entity = repository.saveAndFlush(entity);
+                val repliedToName = getRepliedToName(entity.getRepliedTo());
                 log.info("Comment created with ID: {}", entity.getId());
-                return mapper.toResponse(entity, user.fullName(), null);
+                return mapper.toResponse(entity, user.fullName(), repliedToName, true);
+        }
+
+        private String getRepliedToName(UUID repliedToCommentId) {
+                if (repliedToCommentId == null)
+                        return null;
+                val createdBy = repository.findCreatedByByCommentId(repliedToCommentId);
+                if (createdBy.isEmpty())
+                        return null;
+                return userPolicy.getUserById(createdBy.get()).map(UserResponse.User::fullName).orElse(null);
         }
 
         @Override
@@ -77,14 +87,13 @@ class CommentServiceImpl implements CommentService {
                 val createdByName = userPolicy.getUserById(entity.getCreatedBy())
                                 .map(u -> u.fullName())
                                 .orElse("Unknown User");
-                val repliedToName = userPolicy.getUserById(entity.getRepliedTo())
-                                .map(u -> u.fullName())
-                                .orElse(null);
+                val repliedToName = getRepliedToName(entity.getRepliedTo());
                 log.info("Comment retrieved with ID: {}", entity.getId());
                 val updated = repository.updateSeenAt(entity.getId(), user.id());
                 if (updated > 0)
                         log.info("Updated seenAt for comment ID: {} by user ID: {}", entity.getId(), user.id());
-                return mapper.toResponse(entity, createdByName, repliedToName);
+                val itsMe = Objects.equals(user.id(), entity.getCreatedBy());
+                return mapper.toResponse(entity, createdByName, repliedToName, itsMe);
         }
 
         private Pageable getPage(CommentRequest.Page request) {
@@ -93,17 +102,23 @@ class CommentServiceImpl implements CommentService {
         }
 
         @Override
-        public Page<CommentResponse.Comment> getAll(CommentRequest.Page request) {
+        public Page<CommentResponse.Comment> getAll(JwtAuthenticationToken authentication,
+                        CommentRequest.Page request) {
                 log.info("Retrieving comments with filters: {}", request);
+                val jwt = authentication.getToken();
+                val subject = jwt.getSubject();
+                val user = userPolicy.getUserBySubject(subject)
+                                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED,
+                                                "User not found"));
                 val pageable = getPage(request);
                 val entities = repository.findComments(pageable, request.processId());
                 log.info("Comments retrieved with total elements: {}", entities.getTotalElements());
                 return entities.map(e -> {
                         val createdByName = userPolicy.getUserById(e.getCreatedBy())
                                         .map(UserResponse.User::fullName).orElse("Unknown User");
-                        val repliedToName = userPolicy.getUserById(e.getRepliedTo())
-                                        .map(UserResponse.User::fullName).orElse(null);
-                        return mapper.toResponse(e, createdByName, repliedToName);
+                        val repliedToName = getRepliedToName(e.getRepliedTo());
+                        val itsMe = Objects.equals(user.id(), e.getCreatedBy());
+                        return mapper.toResponse(e, createdByName, repliedToName, itsMe);
                 });
         }
 
@@ -125,10 +140,10 @@ class CommentServiceImpl implements CommentService {
                 }
                 entity = mapper.toEntity(entity, request);
                 entity = repository.saveAndFlush(entity);
-                val repliedToName = userPolicy.getUserById(entity.getRepliedTo())
-                                .map(UserResponse.User::fullName).orElse(null);
+                val repliedToName = getRepliedToName(entity.getRepliedTo());
                 log.info("Comment updated with ID: {}", entity.getId());
-                return mapper.toResponse(entity, user.fullName(), repliedToName);
+                val itsMe = Objects.equals(user.id(), entity.getCreatedBy());
+                return mapper.toResponse(entity, user.fullName(), repliedToName, itsMe);
         }
 
         @Override

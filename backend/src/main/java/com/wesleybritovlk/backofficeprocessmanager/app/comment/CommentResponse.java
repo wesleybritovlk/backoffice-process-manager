@@ -21,6 +21,7 @@ public interface CommentResponse {
             String repliedToName,
             ZonedDateTime seenAt,
             ZonedDateTime createdAt,
-            ZonedDateTime updatedAt) {
+            ZonedDateTime updatedAt,
+            boolean itsMe) {
     }
 }
