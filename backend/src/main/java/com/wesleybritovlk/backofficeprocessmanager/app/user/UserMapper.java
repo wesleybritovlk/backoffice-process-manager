@@ -1,7 +1,8 @@
 package com.wesleybritovlk.backofficeprocessmanager.app.user;
 
+import java.util.Optional;
+
 import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
 public interface UserMapper {
@@ -11,6 +12,21 @@ public interface UserMapper {
 
     UserResponse.User toUserResponse(UserEntity entity, boolean itsMe);
 
-    @Mapping(target = "fullName", source = "request.fullName")
-    UserEntity toEntity(UserEntity user, UserRequest.Update request);
+    default UserEntity toEntity(UserEntity user, UserRequest.Update request) {
+        return UserMapperHelper.toEntity(user, request);
+    }
+}
+
+interface UserMapperHelper {
+    static UserEntity toEntity(UserEntity user, UserRequest.Update request) {
+        return new UserEntity(
+                user.getId(),
+                user.getEmail(),
+                Optional.ofNullable(request.fullName()).orElse(user.getFullName()),
+                user.getPasswordHash(),
+                Optional.ofNullable(request.imageUrl()).orElse(user.getImageUrl()),
+                user.getCreatedAt(),
+                user.getUpdatedAt(),
+                user.getDeletedAt());
+    }
 }
