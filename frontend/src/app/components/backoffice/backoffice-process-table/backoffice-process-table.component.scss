@@ -6,7 +6,10 @@
   background: var(--color-background);
   border-radius: 1.5rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
 
   .card-header {
     display: flex;
@@ -83,7 +86,6 @@
     border-collapse: collapse;
     font-size: var(--font-size-sm);
 
-
     th,
     td {
       padding: var(--spacing-lg);
@@ -96,11 +98,7 @@
     }
 
     tbody tr:hover {
-      background: color-mix(
-        in srgb,
-        var(--color-primary) 6%,
-        var(--color-background)
-      );
+      background: color-mix(in srgb, var(--color-primary) 6%, var(--color-background));
     }
 
     .badge {
@@ -155,33 +153,22 @@
       align-items: center;
 
       .btn-view,
-      .btn-delete {
-        padding: var(--spacing-sm) var(--spacing-md);
-        font-size: var(--font-size-sm);
-        cursor: pointer;
-        border: none;
-        color: #fff;
-      }
-
-      .btn-view {
-        background: var(--color-info);
-      }
-
-      .btn-delete {
-        background: var(--color-error);
-      }
-
+      .btn-delete,
       .btn-comment {
         padding: var(--spacing-sm) var(--spacing-md);
         font-size: var(--font-size-sm);
         cursor: pointer;
         border: none;
         color: #fff;
-        background: var(--color-primary);
       }
+
+      .btn-view { background: var(--color-info); }
+      .btn-delete { background: var(--color-error); }
+      .btn-comment { background: var(--color-primary); }
     }
   }
 }
+
 .table-footer {
   display: flex;
   flex-wrap: wrap;
@@ -205,11 +192,7 @@
       transition: background 0.2s ease;
 
       &:hover {
-        background: color-mix(
-          in srgb,
-          var(--color-surface) 70%,
-          var(--color-background)
-        );
+        background: color-mix(in srgb, var(--color-surface) 70%, var(--color-background));
       }
 
       &:disabled {
@@ -265,6 +248,97 @@
     button[type="button"]:last-child {
       background: var(--color-error);
       color: #fff;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .backoffice-card {
+    padding: var(--spacing-md);
+    flex: 1;
+    min-height: 0;
+
+    .card-header {
+      flex-direction: column;
+      align-items: flex-start;
+
+      .title {
+        font-size: var(--font-size-base);
+      }
+
+      .action {
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-sm);
+
+      select,
+      input {
+        flex: 1 1 calc(50% - var(--spacing-sm));
+        min-width: unset;
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-size: var(--font-size-xs);
+      }
+
+      button {
+        flex: 1 1 calc(50% - var(--spacing-sm));
+        padding: var(--spacing-sm);
+        font-size: var(--font-size-sm);
+      }
+    }
+
+    .table-wrapper {
+      max-height: 60vh;
+      overflow-y: auto;
+      overflow-x: auto;
+    }
+
+    .process-table {
+      font-size: var(--font-size-xs);
+
+      th, td {
+        padding: var(--spacing-sm);
+      }
+
+      .actions {
+        flex-direction: column;
+        gap: var(--spacing-xs);
+
+        .btn-view,
+        .btn-delete,
+        .btn-comment {
+          width: 100%;
+        }
+      }
+    }
+
+    .badge,
+    .info {
+      white-space: normal;
+    }
+  }
+
+  .table-footer {
+    flex-direction: column;
+    align-items: stretch;
+
+    .pager {
+      justify-content: space-between;
+      width: 100%;
+
+      .btn {
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-size: var(--font-size-xs);
+      }
+    }
+
+    .page-size {
+      width: 100%;
     }
   }
 }

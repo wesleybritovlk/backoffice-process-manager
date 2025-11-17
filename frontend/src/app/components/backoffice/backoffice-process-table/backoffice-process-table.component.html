@@ -11,7 +11,6 @@
       <option [ngValue]="'IN_PROGRESS'">Em andamento</option>
       <option [ngValue]="'COMPLETED'">Concluído</option>
       <option [ngValue]="'CANCELLED'">Cancelado</option>
-      <option [ngValue]="'EXPIRED'">Expirado</option>
     </select>
 
     <select [(ngModel)]="urgencyFilter">
@@ -71,13 +70,9 @@
           <td>{{ process.created_at | date:'short' }}</td>
           <td>{{ process.updated_at | date:'short' }}</td>
           <td class="actions">
-            <button class="btn-view" (click)="onUpdate(process.id)">
-              Visualizar
-            </button>
+            <button class="btn-view" (click)="onUpdate(process.id)">Visualizar</button>
             <button class="btn-delete" (click)="openConfirmDelete(process.id)">Remover</button>
-            <button class="btn-comment" (click)="onComment(process.id)">
-              Comentarios
-            </button>
+            <button class="btn-comment" (click)="onComment(process.id)">Comentarios</button>
           </td>
         </tr>
         }
@@ -85,19 +80,19 @@
     </table>
     }
   </div>
+
   <div class="table-footer">
     <div class="pager">
       <button class="btn" [disabled]="isFirstPage" (click)="goToPreviousPage()">
         <app-icon icon="arrow-left" size="20" />
       </button>
-
       <span class="info">Página {{ currentPage + 1 }} de {{ totalPages }}</span>
-
       <button class="btn" [disabled]="isLastPage" (click)="goToNextPage()">
         <app-icon icon="arrow-right" size="20" />
       </button>
     </div>
 
+    @if (!isMobile) {
     <div class="page-size">
       <select [(ngModel)]="pageSize" (change)="onPageSizeChange()">
         <option [ngValue]="10">10</option>
@@ -106,6 +101,7 @@
         <option [ngValue]="100">100</option>
       </select>
     </div>
+    }
   </div>
 </div>
 
@@ -114,18 +110,15 @@
   <app-backoffice-process-modal [processId]="selectedProcessId()" [type]="type" (reloadEmit)="loadProcesses()"
     (deleteEmit)="openConfirmDelete($event)"></app-backoffice-process-modal>
 </app-modal>
+
 <app-modal [key]="'comment'" [title]="'Comentarios'" [showHeader]="true" [isModalOpen]="modal.visible('comment')()"
   (isModalOpenChange)="modal.visible('comment').set($event)">
   <app-backoffice-comment-modal [processId]="selectedProcessId()"></app-backoffice-comment-modal>
 </app-modal>
-<app-modal
-  [key]="'confirm-del-process'"
-  [title]="'Confirmar remoção'"
-  [showHeader]="true"
+
+<app-modal [key]="'confirm-del-process'" [title]="'Confirmar remoção'" [showHeader]="true"
   [isModalOpen]="modal.visible('confirm-del-process')()"
-  (isModalOpenChange)="modal.visible('confirm-del-process').set($event)"
-  size="sm"
->
+  (isModalOpenChange)="modal.visible('confirm-del-process').set($event)" size="sm">
   <div class="confirm-content">
     <p>Tem certeza que deseja remover esse processo?</p>
     <div class="modal-actions">
