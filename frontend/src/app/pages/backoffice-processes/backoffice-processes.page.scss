@@ -1,0 +1,24 @@
+.processes-page {
+  padding: var(--spacing-lg) var(--spacing-md);
+  background: var(--color-background);
+}
+
+.processes-header {
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+
+  h1 {
+    font-size: var(--font-size-xl);
+    font-weight: bold;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-md);
+  }
+
+  p {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    max-width: 48rem;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+}

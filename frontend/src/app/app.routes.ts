@@ -21,12 +21,24 @@ export const routes: Routes = [
     },
     {
         path: 'backoffice',
+        canActivate: [authGuard],
         loadComponent: () => import('./layouts/backoffice/backoffice.layout').then(m => m.BackofficeLayout),
         loadChildren: () => Promise.resolve([
             {
-                path: '',
-                canActivate: [authGuard],
+                path: 'inicio',
                 loadComponent: () => import('./pages/backoffice-home/backoffice-home.page').then(m => m.BackofficeHomePage)
+            },
+            {
+                path: 'processos',
+                loadComponent: () => import('./pages/backoffice-processes/backoffice-processes.page').then(m => m.BackofficeProcessesPage)
+            },
+            {
+                path: 'colaboradores',
+                loadComponent: () => import('./pages/backoffice-employees/backoffice-employees.page').then(m => m.BackofficeEmployeesPage)
+            },
+            {
+                path: 'configuracoes',
+                loadComponent: () => import('./pages/backoffice-settings/backoffice-settings.page').then(m => m.BackofficeSettingsPage)
             }
         ])
     },

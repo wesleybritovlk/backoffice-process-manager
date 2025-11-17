@@ -1,12 +1,14 @@
 import { Component } from '@angular/core';
-import { BackofficeProcessTableComponent } from "../../components/backoffice/backoffice-process-table/backoffice-process-table.component";
+import { IconComponent } from "../../components/icon/icon.component";
 
 @Component({
   selector: 'app-backoffice-home',
-  imports: [BackofficeProcessTableComponent],
+  imports: [IconComponent],
   templateUrl: './backoffice-home.page.html',
   styleUrl: './backoffice-home.page.scss'
 })
 export class BackofficeHomePage {
-
+  totalEmployees = 0;
+  completedProcesses = 0;
+  openProcesses = 0;
 }
