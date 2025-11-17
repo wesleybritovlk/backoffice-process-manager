@@ -1,0 +1,20 @@
+<div class="comment-modal">
+  <div class="comment-list" (scroll)="onScroll($event)">
+    @if (hasMore) {
+      <div class="spacer"></div>
+    }
+
+    @for (comment of comments(); track comment.id) {
+      <div class="comment-item">
+        <div class="author">{{ comment.created_by_name }}</div>
+        <div class="message">{{ comment.message }}</div>
+        <div class="timestamp">{{ comment.created_at | date:'short' }}</div>
+      </div>
+    }
+  </div>
+
+  <form class="comment-form" (submit)="sendComment()">
+    <input type="text" [(ngModel)]="newMessage" placeholder="Escreva um comentário..." name="message" required />
+    <button type="submit">Enviar</button>
+  </form>
+</div>
