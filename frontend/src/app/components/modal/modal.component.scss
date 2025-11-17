@@ -7,6 +7,7 @@
   justify-content: center;
   z-index: 1000;
   animation: fade-in 0.25s ease-out;
+  padding: var(--spacing-lg);
 }
 
 .modal-content {
@@ -14,8 +15,9 @@
   color: var(--color-text);
   padding: var(--spacing-lg);
   border-radius: 2rem;
-  max-width: 420px;
-  width: 90%;
+  width: 100%;
+  max-width: 720px;
+  min-width: 320px;
   min-height: 300px;
   display: flex;
   flex-direction: column;
@@ -43,11 +45,11 @@
   cursor: pointer;
   color: var(--color-text-secondary);
   transition: color 0.2s ease, transform 0.2s ease;
-}
 
-.close-btn:hover {
-  color: var(--color-error);
-  transform: scale(1.1);
+  &:hover {
+    color: var(--color-error);
+    transform: scale(1.1);
+  }
 }
 
 .modal-body {

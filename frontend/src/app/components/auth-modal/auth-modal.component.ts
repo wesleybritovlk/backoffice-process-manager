@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../../services/api/auth.service';
 import { Router } from '@angular/router';
 import { ModalService } from '../../services/modal.service';
+import { ToastService } from '../../services/toast.service';
 
 @Component({
   selector: 'app-auth-modal',
@@ -11,7 +12,10 @@ import { ModalService } from '../../services/modal.service';
 })
 export class AuthModalComponent implements OnInit {
   constructor(
-    readonly auth: AuthService, readonly router: Router, readonly modalService: ModalService
+    private readonly auth: AuthService,
+    private readonly router: Router,
+    private readonly modalService: ModalService,
+    private readonly toastService: ToastService
   ) { }
 
   ngOnInit(): void {
@@ -21,6 +25,7 @@ export class AuthModalComponent implements OnInit {
       if (event.data?.type === 'SOCIAL_AUTH_SUCCESS') {
         this.modalService.close('auth');
         this.router.navigate(['/backoffice']);
+        this.toastService.success('Login realizado com sucesso!');
       }
     });
   }
