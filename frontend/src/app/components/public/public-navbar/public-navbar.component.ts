@@ -9,7 +9,7 @@ import { ModalService } from '../../../services/modal.service';
   styleUrl: './public-navbar.component.scss'
 })
 export class PublicNavbarComponent {
-  constructor(private modalService: ModalService) {
+  constructor(private readonly modalService: ModalService) {
   }
 
   openAuthModal() {

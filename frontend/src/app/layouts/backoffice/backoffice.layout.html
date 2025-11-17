@@ -1,1 +1,7 @@
-<router-outlet></router-outlet>
+<div class="backoffice-layout" [class.sidebar-collapsed]="isCollapsed">
+  <app-backoffice-sidebar (toggle)="toggleSidebar()" [collapsed]="isCollapsed"></app-backoffice-sidebar>
+
+  <div class="backoffice-content">
+    <router-outlet></router-outlet>
+  </div>
+</div>
