@@ -31,7 +31,8 @@ public interface CommentRequest {
         public record Page(
                         @Schema(example = "0") Integer page,
                         @Schema(example = "10") Integer size,
-                        @Schema(example = "DESC") Direction direction) {
+                        @Schema(example = "DESC") Direction direction,
+                        UUID processId) {
                 public Page {
                         page = (page != null && page >= 0) ? page : 0;
                         size = (size != null && size > 0) ? size : 10;

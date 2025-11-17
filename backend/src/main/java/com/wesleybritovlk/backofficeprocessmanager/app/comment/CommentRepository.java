@@ -36,4 +36,11 @@ public interface CommentRepository extends JpaRepository<CommentEntity, UUID> {
                 AND deleted_at IS NULL
             """)
     int softDelete(UUID commentId);
+
+    @NativeQuery("""
+            SELECT * FROM comments
+            WHERE deleted_at IS NULL
+                AND (:processId IS NULL OR process_id = :processId)
+            """)
+    Page<CommentEntity> findComments(Pageable pageable, UUID processId);
 }

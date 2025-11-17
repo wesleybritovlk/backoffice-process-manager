@@ -89,14 +89,14 @@ class CommentServiceImpl implements CommentService {
 
         private Pageable getPage(CommentRequest.Page request) {
                 return PageRequest.of(request.page(), request.size(),
-                                Sort.by(new Sort.Order(request.direction(), "createdAt")));
+                                Sort.by(new Sort.Order(request.direction(), "created_at")));
         }
 
         @Override
         public Page<CommentResponse.Comment> getAll(CommentRequest.Page request) {
                 log.info("Retrieving comments with filters: {}", request);
                 val pageable = getPage(request);
-                val entities = repository.findAllByDeletedAtIsNull(pageable);
+                val entities = repository.findComments(pageable, request.processId());
                 log.info("Comments retrieved with total elements: {}", entities.getTotalElements());
                 return entities.map(e -> {
                         val createdByName = userPolicy.getUserById(e.getCreatedBy())
