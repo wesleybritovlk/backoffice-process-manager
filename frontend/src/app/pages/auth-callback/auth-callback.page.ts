@@ -15,7 +15,7 @@ export class AuthCallbackPage implements OnInit {
 
   ngOnInit(): void {
     const provider = this.route.snapshot.paramMap.get('provider');
-    const hash = window.location.hash.substring(1);
+    const hash = globalThis.location.hash.substring(1);
     const params = new URLSearchParams(hash);
     const accessToken = params.get('access_token');
 
@@ -27,10 +27,10 @@ export class AuthCallbackPage implements OnInit {
       this.auth.socialAuthenticate(body).subscribe({
         next: () => {
           if (window.opener) {
-            window.opener.postMessage({ type: 'SOCIAL_AUTH_SUCCESS' }, window.location.origin);
+            window.opener.postMessage({ type: 'SOCIAL_AUTH_SUCCESS' }, globalThis.location.origin);
             window.close();
           } else {
-            this.router.navigate(['/backoffice']);
+            this.router.navigate(['/backoffice/inicio']);
           }
         },
         error: err => console.error('Erro ao autenticar', err)

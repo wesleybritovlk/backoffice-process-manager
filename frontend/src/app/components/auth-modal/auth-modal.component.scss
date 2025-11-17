@@ -11,9 +11,9 @@
   align-items: center;
   gap: var(--spacing-sm);
   font-size: calc(var(--font-size-base) * 1.1);
-  padding: calc(var(--spacing-sm) * 1.2) var(--spacing-lg);
+  padding: calc(var(--spacing-md) * 1.2) var(--spacing-xl);
   border: none;
-  border-radius: 1rem;
+  border-radius: var(--border-radius-xl);
   cursor: pointer;
   min-width: 16rem;
   justify-content: center;

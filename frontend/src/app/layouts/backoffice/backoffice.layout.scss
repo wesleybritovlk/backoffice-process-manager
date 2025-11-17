@@ -1,0 +1,16 @@
+.backoffice-layout {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+
+  .backoffice-content {
+    flex: 1;
+    background: var(--color-background);
+    padding: var(--spacing-md);
+    transition: margin-left 0.3s ease;
+  }
+
+  &.sidebar-collapsed .backoffice-content {
+    margin-left: 80px;
+  }
+}

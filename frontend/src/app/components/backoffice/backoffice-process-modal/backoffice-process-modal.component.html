@@ -1,0 +1,82 @@
+<div class="modal-content">
+  @if (type() === 'create') {
+  <form [formGroup]="createForm" (ngSubmit)="onSubmitCreate()">
+    <div class="form-group">
+      <label>Título</label>
+      <input type="text" formControlName="title" />
+    </div>
+    <div class="form-group">
+      <label>Descrição</label>
+      <textarea formControlName="description"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Urgência</label>
+      <select formControlName="urgency">
+        <option value="LOW">Baixa</option>
+        <option value="MEDIUM">Média</option>
+        <option value="HIGH">Alta</option>
+        <option value="CRITICAL">Crítica</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Expira em</label>
+      <input type="datetime-local" formControlName="expires_at" />
+    </div>
+    <div class="modal-actions">
+      <button type="submit">Criar</button>
+    </div>
+  </form>
+  }
+
+  @if (type() === 'update' && process()) {
+  <form [formGroup]="updateForm" (ngSubmit)="onSubmitUpdate()">
+    <div class="form-group">
+      <label>Título</label>
+      <div class="readonly">{{ process()?.title }}</div>
+    </div>
+
+    <div class="form-group">
+      <label>Descrição</label>
+      <textarea class="large-text" readonly>{{ process()?.description }}</textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Status</label>
+      <select formControlName="status">
+        <option value="OPEN">Aberto</option>
+        <option value="IN_PROGRESS">Em andamento</option>
+        <option value="COMPLETED">Concluído</option>
+        <option value="CANCELLED">Cancelado</option>
+        <option value="EXPIRED">Expirado</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Urgência</label>
+      <select formControlName="urgency">
+        <option value="LOW">Baixa</option>
+        <option value="MEDIUM">Média</option>
+        <option value="HIGH">Alta</option>
+        <option value="CRITICAL">Crítica</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Expira em</label>
+      <input type="datetime-local" formControlName="expires_at" />
+    </div>
+
+    <div class="meta-line">
+      <span class="meta-badge">Criado por: {{ process()?.created_by_name }}</span>
+      <span class="meta-badge">Atualizado por: {{ process()?.updated_by_name }}</span>
+      <span class="meta-badge">Criado em: {{ process()?.created_at | date:'short' }}</span>
+      <span class="meta-badge">Atualizado em: {{ process()?.updated_at | date:'short' }}</span>
+    </div>
+
+    <div class="modal-actions">
+      <button type="submit">Salvar alterações</button>
+      <button type="button" class="danger" (click)="onDelete()">Remover</button>
+    </div>
+  </form>
+  }
+</div>

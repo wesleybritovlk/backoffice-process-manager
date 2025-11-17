@@ -1,1 +1,27 @@
-<p>backoffice-home works!</p>
+<div class="dashboard-page">
+    <section class="dashboard-header">
+        <h1>Painel de Controle</h1>
+        <p>
+            Bem-vindo ao sistema de gerenciamento. Aqui você encontra uma visão geral rápida
+            da sua empresa e dos processos em andamento.
+        </p>
+    </section>
+
+    <section class="dashboard-stats">
+        <div class="stat-card">
+            <app-icon icon="tick-circle" size="24"></app-icon>
+            <div class="stat-value">{{ completedProcesses }}</div>
+            <div class="stat-label">Processos Concluídos</div>
+        </div>
+        <div class="stat-card">
+            <app-icon icon="clock" size="24"></app-icon>
+            <div class="stat-value">{{ openProcesses }}</div>
+            <div class="stat-label">Processos em Aberto</div>
+        </div>
+        <div class="stat-card">
+            <app-icon icon="people" size="24"></app-icon>
+            <div class="stat-value">{{ totalEmployees }}</div>
+            <div class="stat-label">Colaboradores</div>
+        </div>
+    </section>
+</div>

@@ -1,5 +1,7 @@
 <router-outlet />
 <app-modal [key]="'auth'" [title]="'Entrar'" [showHeader]="true" [isModalOpen]="modal.visible('auth')()"
-    (isModalOpenChange)="modal.visible('auth').set($event)">
+    (isModalOpenChange)="modal.visible('auth').set($event)"
+    size="sm">
     <app-auth-modal></app-auth-modal>
 </app-modal>
+<app-toast></app-toast>

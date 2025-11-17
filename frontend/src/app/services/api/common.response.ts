@@ -9,6 +9,6 @@ export interface ResponsePage<T> {
     empty: boolean;
     is_last: boolean;
     is_first: boolean;
-    data: T;
+    data: T[];
     total_pages: number;
 }

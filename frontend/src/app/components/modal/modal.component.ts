@@ -13,6 +13,7 @@ export class ModalComponent {
   key = input.required<string>();
   title = input<string>('');
   showHeader = input(true);
+  size = input<'xs' | 'sm' | 'base' | 'lg' | 'xl'>('base');
 
   close() {
     this.isModalOpen.set(false);

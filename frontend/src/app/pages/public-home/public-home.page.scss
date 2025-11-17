@@ -63,7 +63,7 @@
       }
 
       .stat-value {
-        font-size: 2rem;
+        font-size: var(--font-size-xl);
         font-weight: bold;
         color: var(--color-text);
       }
@@ -236,7 +236,7 @@
     color: var(--color-text);
     font-weight: 600;
     padding: var(--spacing-sm) var(--spacing-md);
-    border-radius: 1rem;
+    border-radius: var(--border-radius-xl);
     transition: background 0.3s ease;
 
     &:hover {
