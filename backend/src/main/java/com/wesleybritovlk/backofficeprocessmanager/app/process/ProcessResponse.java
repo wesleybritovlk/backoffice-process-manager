@@ -21,7 +21,6 @@ public interface ProcessResponse {
             String description,
             ProcessEnum.Status status,
             ProcessEnum.Urgency urgency,
-            ZonedDateTime expiresAt,
             ZonedDateTime createdAt,
             ZonedDateTime updatedAt) {
     }

@@ -26,7 +26,7 @@ interface ProcessMapperHelper {
                 .description(entity.getDescription())
                 .status(request.status())
                 .urgency(Optional.ofNullable(request.urgency()).orElse(entity.getUrgency()))
-                .expiresAt(Optional.ofNullable(request.expiresAt()).orElse(entity.getExpiresAt()))
+                .expiresAt(entity.getExpiresAt())
                 .createdAt(entity.getCreatedAt())
                 .updatedAt(entity.getUpdatedAt())
                 .deletedAt(entity.getDeletedAt())

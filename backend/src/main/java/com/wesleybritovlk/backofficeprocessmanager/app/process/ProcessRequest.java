@@ -19,8 +19,7 @@ public interface ProcessRequest {
     public record Create(
             @NotBlank(message = "'title' cannot be blank") @Size(min = 2, message = "'title' must have at least 2 characters") String title,
             @NotBlank(message = "'description' cannot be blank") @Size(min = 2, message = "'description' must have at least 2 characters") String description,
-            ProcessEnum.Urgency urgency,
-            ZonedDateTime expiresAt) {
+            ProcessEnum.Urgency urgency) {
     }
 
     @Schema(name = "ProcessRequestUpdate")
@@ -28,8 +27,7 @@ public interface ProcessRequest {
     public record Update(
             @NotNull(message = "'id' cannot be null") UUID id,
             @NotNull(message = "'status' cannot be null") ProcessEnum.Status status,
-            ProcessEnum.Urgency urgency,
-            ZonedDateTime expiresAt) {
+            ProcessEnum.Urgency urgency) {
     }
 
     @Schema(name = "ProcessRequestPage")
