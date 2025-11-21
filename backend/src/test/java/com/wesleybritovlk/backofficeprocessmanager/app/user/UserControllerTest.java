@@ -12,6 +12,7 @@ import java.util.UUID;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 
@@ -51,8 +52,7 @@ class UserControllerTest {
                 UUID.randomUUID(), "test@example.com", "Test User",
                 "http://image.url", Instant.now(), false);
 
-        // simulando um Page<UserResponse.User>
-        org.springframework.data.domain.Page<UserResponse.User> page = new org.springframework.data.domain.PageImpl<>(
+        Page<UserResponse.User> page = new org.springframework.data.domain.PageImpl<>(
                 java.util.List.of(user));
 
         when(service.getAll(authentication, pageRequest)).thenReturn(page);
