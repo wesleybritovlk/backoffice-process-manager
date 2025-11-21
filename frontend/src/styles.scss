@@ -46,12 +46,16 @@
   --border-radius-xl4: 3rem;
 }
 
+html, body { height: 100%; }
+
 body {
   font-family: var(--font-family-base);
   font-size: var(--font-size-base);
   color: var(--color-text);
   background-color: var(--color-background);
   line-height: 1.5;
+  margin: 0;
+  padding: 0;
 }
 
 a {

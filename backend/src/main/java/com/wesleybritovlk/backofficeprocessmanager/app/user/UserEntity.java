@@ -1,6 +1,6 @@
 package com.wesleybritovlk.backofficeprocessmanager.app.user;
 
-import java.time.ZonedDateTime;
+import java.time.Instant;
 import java.util.UUID;
 
 import org.hibernate.annotations.CreationTimestamp;
@@ -38,9 +38,9 @@ public class UserEntity {
 
     @CreationTimestamp
     @Column(nullable = false)
-    private ZonedDateTime createdAt;
+    private Instant createdAt;
     @UpdateTimestamp
     @Column(nullable = false)
-    private ZonedDateTime updatedAt;
-    private ZonedDateTime deletedAt;
+    private Instant updatedAt;
+    private Instant deletedAt;
 }

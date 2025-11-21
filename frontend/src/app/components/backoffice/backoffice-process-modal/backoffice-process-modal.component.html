@@ -2,15 +2,15 @@
   @if (type() === 'create') {
   <form [formGroup]="createForm" (ngSubmit)="onSubmitCreate()">
     <div class="form-group">
-      <label>Título</label>
+      <span class="label" >Título</span>
       <input type="text" formControlName="title" />
     </div>
     <div class="form-group">
-      <label>Descrição</label>
+      <span class="label" >Descrição</span>
       <textarea formControlName="description"></textarea>
     </div>
     <div class="form-group">
-      <label>Urgência</label>
+      <span class="label" >Urgência</span>
       <select formControlName="urgency">
         <option value="LOW">Baixa</option>
         <option value="MEDIUM">Média</option>
@@ -27,17 +27,17 @@
   @if (type() === 'update' && process()) {
   <form [formGroup]="updateForm" (ngSubmit)="onSubmitUpdate()">
     <div class="form-group">
-      <label>Título (Somente leitura)</label>
+      <span class="label" >Título (Somente leitura)</span>
       <div class="readonly">{{ process()?.title }}</div>
     </div>
 
     <div class="form-group">
-      <label>Descrição (Somente leitura)</label>
+      <span class="label" >Descrição (Somente leitura)</span>
       <textarea class="large-text" readonly>{{ process()?.description }}</textarea>
     </div>
 
     <div class="form-group">
-      <label>Status</label>
+      <span class="label" >Status</span>
       <select formControlName="status">
         <option value="OPEN">Aberto</option>
         <option value="IN_PROGRESS">Em andamento</option>
@@ -47,7 +47,7 @@
     </div>
 
     <div class="form-group">
-      <label>Urgência</label>
+      <span class="label" >Urgência</span>
       <select formControlName="urgency">
         <option value="LOW">Baixa</option>
         <option value="MEDIUM">Média</option>

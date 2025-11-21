@@ -1,6 +1,5 @@
 package com.wesleybritovlk.backofficeprocessmanager.app.process;
 
-import java.time.ZonedDateTime;
 import java.util.UUID;
 
 import org.springframework.data.domain.Sort.Direction;

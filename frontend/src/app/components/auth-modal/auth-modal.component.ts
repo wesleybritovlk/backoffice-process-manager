@@ -14,19 +14,19 @@ export class AuthModalComponent implements OnInit {
   constructor(
     private readonly auth: AuthService,
     private readonly router: Router,
-    private readonly modalService: ModalService,
-    private readonly toastService: ToastService
+    private readonly modal: ModalService,
+    private readonly toast: ToastService
   ) {
   }
 
   ngOnInit(): void {
     window.addEventListener('message', (event) => {
-      if (event.origin !== window.location.origin) return;
+      if (event.origin !== globalThis.location.origin) return;
 
       if (event.data?.type === 'SOCIAL_AUTH_SUCCESS') {
-        this.modalService.close('auth');
+        this.modal.close('auth');
         this.router.navigate(['/backoffice/inicio']);
-        this.toastService.success('Login realizado com sucesso!');
+        this.toast.success('Login realizado com sucesso!');
       }
     });
   }

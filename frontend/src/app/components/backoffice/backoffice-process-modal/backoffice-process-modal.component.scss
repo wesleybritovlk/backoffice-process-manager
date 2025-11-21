@@ -15,7 +15,7 @@
 .form-group {
   margin-bottom: var(--spacing-md);
 
-  label {
+  .label {
     display: block;
     margin-bottom: var(--spacing-sm);
     font-weight: 500;
@@ -115,7 +115,7 @@
   .form-group {
     margin-bottom: var(--spacing-sm);
 
-    label {
+    .label {
       font-size: var(--font-size-xs);
     }
 

@@ -1,0 +1,9 @@
+<div class="confirm-content">
+  <p>Tem certeza que deseja remover esse {{ target() }}?</p>
+  <div class="modal-actions">
+    <button type="button" (click)="cancel.emit()">Cancelar</button>
+    <button type="button" [disabled]="isLoading()" (click)="confirm.emit()">
+      {{ isLoading() ? 'Removendo...' : 'Remover' }}
+    </button>
+  </div>
+</div>

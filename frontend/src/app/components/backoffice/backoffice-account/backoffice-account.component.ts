@@ -73,7 +73,8 @@ export class BackofficeAccountComponent implements OnInit {
       },
       error: (err) => {
         this.isLoading.set(false);
-        this.toast.error(err.error.message);
+        const message = err?.error?.message || 'Ocorreu um erro inesperado. Tente novamente mais tarde.';
+        this.toast.error(message);
       }
     });
   }
@@ -89,7 +90,8 @@ export class BackofficeAccountComponent implements OnInit {
       },
       error: (err) => {
         this.isLoading.set(false);
-        this.toast.error(err.error.message);
+        const message = err?.error?.message || 'Ocorreu um erro inesperado. Tente novamente mais tarde.';
+        this.toast.error(message);
       }
     });
   }

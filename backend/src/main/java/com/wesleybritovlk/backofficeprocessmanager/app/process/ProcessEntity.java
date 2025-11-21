@@ -1,6 +1,6 @@
 package com.wesleybritovlk.backofficeprocessmanager.app.process;
 
-import java.time.ZonedDateTime;
+import java.time.Instant;
 import java.util.UUID;
 
 import org.hibernate.annotations.CreationTimestamp;
@@ -42,13 +42,13 @@ public class ProcessEntity {
     private ProcessEnum.Status status;
     @Enumerated(value = EnumType.STRING)
     private ProcessEnum.Urgency urgency;
-    private ZonedDateTime expiresAt;
+    private Instant expiresAt;
 
     @CreationTimestamp
     @Column(nullable = false)
-    private ZonedDateTime createdAt;
+    private Instant createdAt;
     @UpdateTimestamp
     @Column(nullable = false)
-    private ZonedDateTime updatedAt;
-    private ZonedDateTime deletedAt;
+    private Instant updatedAt;
+    private Instant deletedAt;
 }

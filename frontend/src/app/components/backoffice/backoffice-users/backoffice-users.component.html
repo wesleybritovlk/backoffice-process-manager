@@ -8,12 +8,16 @@
     <div class="no-users">Nenhum usuário encontrado</div>
     }
     @else {
-    <div class="user-list">
+    <mat-list class="user-list">
       @for (user of users(); track user.id) {
       <div class="user-card" [class.me]="user.its_me">
         <div class="user-avatar">
-          @if (!user.image_url) { <app-icon icon="user" size="50"></app-icon> }
-          @else { <img [src]="user.image_url" alt="{{ user.full_name }}" /> }
+          @if (!user.image_url) {
+          <app-icon icon="user" size="50"></app-icon>
+          }
+          @else {
+          <img [src]="user.image_url" alt="{{ user.full_name }}" />
+          }
         </div>
         <div class="user-info">
           <h3>{{ user.full_name }}</h3>
@@ -22,7 +26,7 @@
         </div>
       </div>
       }
-    </div>
+    </mat-list>
     }
     }
   </div>

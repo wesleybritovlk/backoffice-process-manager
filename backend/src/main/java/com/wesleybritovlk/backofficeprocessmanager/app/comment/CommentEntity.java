@@ -1,6 +1,6 @@
 package com.wesleybritovlk.backofficeprocessmanager.app.comment;
 
-import java.time.ZonedDateTime;
+import java.time.Instant;
 import java.util.UUID;
 
 import org.hibernate.annotations.CreationTimestamp;
@@ -31,13 +31,13 @@ public class CommentEntity {
     private UUID createdBy;
     private String message;
     private UUID repliedTo;
-    private ZonedDateTime seenAt;
+    private Instant seenAt;
 
     @CreationTimestamp
     @Column(nullable = false)
-    private ZonedDateTime createdAt;
+    private Instant createdAt;
     @UpdateTimestamp
     @Column(nullable = false)
-    private ZonedDateTime updatedAt;
-    private ZonedDateTime deletedAt;
+    private Instant updatedAt;
+    private Instant deletedAt;
 }

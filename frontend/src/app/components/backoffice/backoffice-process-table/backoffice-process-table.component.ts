@@ -12,10 +12,12 @@ import { SpinnerComponent } from "../../spinner/spinner.component";
 import { BackofficeCommentModalComponent } from '../backoffice-comment-modal/backoffice-comment-modal.component';
 import { BackofficeProcessModalComponent } from "../backoffice-process-modal/backoffice-process-modal.component";
 import { ProcessParameters, ProcessResponse, ProcessService, Status, Urgency } from './../../../services/api/process.service';
+import { ConfirmDeleteModalComponent } from "../../confirm-delete-modal/confirm-delete-modal.component";
+import { MatTableModule } from '@angular/material/table';
 
 @Component({
   selector: 'app-backoffice-process-table',
-  imports: [LowerCasePipe, DatePipe, FormsModule, StatusLabelPipe, UrgencyLabelPipe, ModalComponent, BackofficeProcessModalComponent, SpinnerComponent, IconComponent, BackofficeCommentModalComponent],
+  imports: [MatTableModule, LowerCasePipe, DatePipe, FormsModule, StatusLabelPipe, UrgencyLabelPipe, ModalComponent, BackofficeProcessModalComponent, SpinnerComponent, IconComponent, BackofficeCommentModalComponent, ConfirmDeleteModalComponent],
   templateUrl: './backoffice-process-table.component.html',
   styleUrl: './backoffice-process-table.component.scss'
 })
@@ -38,11 +40,21 @@ export class BackofficeProcessTableComponent implements OnInit {
   selectedProcessId = signal<string | null>(null);
   type: 'create' | 'update' = 'create';
   isMobile = false;
+  displayedColumns = [
+    'title',
+    'status',
+    'urgency',
+    'created_by',
+    'updated_by',
+    'created_at',
+    'updated_at',
+    'actions'
+  ];
 
   constructor(
     private readonly processService: ProcessService,
     public readonly modal: ModalService,
-    private readonly toastService: ToastService
+    private readonly toast: ToastService
   ) { }
 
   ngOnInit(): void {
@@ -85,8 +97,9 @@ export class BackofficeProcessTableComponent implements OnInit {
         this.isLoading.set(false);
       },
       error: (err) => {
-        this.toastService.error(err.error.message);
         this.isLoading.set(false);
+        const message = err?.error?.message || 'Ocorreu um erro inesperado. Tente novamente mais tarde.';
+        this.toast.error(message);
       }
     });
   }
@@ -138,12 +151,12 @@ export class BackofficeProcessTableComponent implements OnInit {
       next: () => {
         this.isLoading.set(false);
         this.modal.visible('confirm-del-process').set(false);
-        this.toastService.success('Processo excluído com sucesso!');
+        this.toast.success('Processo excluído com sucesso!');
         this.loadProcesses();
       },
       error: (err) => {
         this.isLoading.set(false);
-        this.toastService.error(err.error?.message ?? 'Erro ao excluir processo');
+        this.toast.error(err.error?.message ?? 'Erro ao excluir processo');
       }
     });
   }

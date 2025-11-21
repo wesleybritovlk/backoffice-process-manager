@@ -34,6 +34,7 @@
       border-radius: 2rem;
       padding: var(--spacing-md);
       text-align: center;
+      box-shadow: none;
 
       .stat-icon {
         width: 3rem;
@@ -46,9 +47,15 @@
         overflow: hidden;
         color: var(--color-background);
 
-        &.info { background: var(--color-info); }
-        &.success { background: var(--color-success); }
-        &.primary { background: var(--color-primary); }
+        &.info {
+          background: var(--color-info);
+        }
+        &.success {
+          background: var(--color-success);
+        }
+        &.primary {
+          background: var(--color-primary);
+        }
 
         img {
           width: 1.5rem;
@@ -102,6 +109,7 @@
       border-radius: 2rem;
       padding: var(--spacing-md);
       text-align: center;
+      box-shadow: none;
 
       .feature-icon {
         width: 3rem;
@@ -142,6 +150,7 @@
   .workflow-header {
     text-align: center;
     margin-bottom: var(--spacing-lg);
+    box-shadow: none;
 
     h2 {
       font-size: var(--font-size-lg);
@@ -164,6 +173,8 @@
     .workflow-step {
       position: relative;
       text-align: center;
+      background-color: transparent;
+      box-shadow: none;
 
       .workflow-icon {
         width: 4rem;
@@ -225,7 +236,7 @@
     margin-bottom: var(--spacing-md);
   }
 
-  button {
+  button[mat-raised-button] {
     background: var(--color-background);
     color: var(--color-text);
     font-weight: 600;
@@ -236,6 +247,36 @@
     &:hover {
       background: var(--color-surface);
     }
+  }
+}
+
+.hero .stats .stat,
+.features .features-grid .feature {
+  transition: transform 180ms ease, box-shadow 180ms ease,
+    border-color 180ms ease;
+  will-change: transform, box-shadow;
+  box-shadow: none;
+}
+
+.hero .stats .stat:hover,
+.hero .stats .stat:focus-visible,
+.features .features-grid .feature:hover,
+.features .features-grid .feature:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  border-color: var(--color-primary);
+}
+
+.hero .stats .stat:active,
+.features .features-grid .feature:active {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .stats .stat,
+  .features .features-grid .feature {
+    transition: none;
   }
 }
 
