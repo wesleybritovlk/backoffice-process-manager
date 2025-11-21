@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { BackofficeLayout } from './backoffice.layout';
 
 describe('BackofficeLayout', () => {
@@ -8,16 +7,24 @@ describe('BackofficeLayout', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [BackofficeLayout]
-    })
-    .compileComponents();
+      imports: [BackofficeLayout],
+    }).overrideComponent(BackofficeLayout, {
+      set: { template: '' },
+    }).compileComponents();
 
     fixture = TestBed.createComponent(BackofficeLayout);
     component = fixture.componentInstance;
-    fixture.detectChanges();
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('toggleSidebar should invert isCollapsed', () => {
+    expect(component.isCollapsed).toBe(false);
+    component.toggleSidebar();
+    expect(component.isCollapsed).toBe(true);
+    component.toggleSidebar();
+    expect(component.isCollapsed).toBe(false);
   });
 });

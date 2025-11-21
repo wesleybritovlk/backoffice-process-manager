@@ -1,0 +1,30 @@
+.confirm-content {
+  padding: var(--spacing-lg);
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  height: 200px;
+
+  p {
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text);
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+    justify-content: flex-end;
+
+    button {
+      padding: var(--spacing-sm) var(--spacing-md);
+      border: none;
+      cursor: pointer;
+      height: fit-content;
+    }
+
+    button[type="button"]:last-child {
+      background: var(--color-error);
+      color: #fff;
+    }
+  }
+}

@@ -2,17 +2,16 @@
   <section class="hero">
     <div class="hero-content">
       <h1>Sistema de Gerenciamento de Processos</h1>
-      <p>Plataforma completa para gerenciar processos e chamados internos. Crie, acompanhe e colabore com toda a equipe
-        em um único lugar.</p>
+      <p>Plataforma completa para gerenciar processos e chamados internos. Crie, acompanhe e colabore com toda a equipe em um único lugar.</p>
       <div class="stats">
         @for (stat of stats; track $index) {
-        <div class="stat">
-          <div class="stat-icon" [class]="stat.color">
-            <app-icon [icon]="stat.icon" [alt]="stat.label" [size]="'24'" />
-          </div>
-          <div class="stat-value">{{ stat.value }}</div>
-          <div class="stat-label">{{ stat.label }}</div>
-        </div>
+          <mat-card class="stat">
+            <div class="stat-icon" [class]="stat.color">
+              <app-icon [icon]="stat.icon" [alt]="stat.label" [size]="'24'" />
+            </div>
+            <div class="stat-value">{{ stat.value }}</div>
+            <div class="stat-label">{{ stat.label }}</div>
+          </mat-card>
         }
       </div>
     </div>
@@ -25,13 +24,13 @@
     </div>
     <div class="features-grid">
       @for (feature of features; track $index) {
-      <div class="feature">
-        <div class="feature-icon">
-          <app-icon [icon]="feature.icon" [alt]="feature.title" [size]="'24'" />
-        </div>
-        <h3>{{ feature.title }}</h3>
-        <p>{{ feature.description }}</p>
-      </div>
+        <mat-card class="feature">
+          <div class="feature-icon">
+            <app-icon [icon]="feature.icon" [alt]="feature.title" [size]="'24'" />
+          </div>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+        </mat-card>
       }
     </div>
   </section>
@@ -43,25 +42,25 @@
     </div>
     <div class="workflow-grid">
       @for (step of workflow; let i = $index; track $index) {
-      <div class="workflow-step">
-        <div class="workflow-icon">
-          <app-icon [icon]="step.icon" [alt]="step.title" [size]="'32'" />
-        </div>
-        <h3>{{ step.title }}</h3>
-        <p>{{ step.description }}</p>
-        @if (i < workflow.length - 1) { <div class="workflow-line">
-      </div>
+        <mat-card class="workflow-step">
+          <div class="workflow-icon">
+            <app-icon [icon]="step.icon" [alt]="step.title" [size]="'32'" />
+          </div>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.description }}</p>
+          @if (i < workflow.length - 1) {
+            <div class="workflow-line"></div>
+          }
+        </mat-card>
       }
     </div>
-    }
-</div>
-</section>
+  </section>
 
-<section class="cta">
-  <div class="cta-content">
-    <h2>Pronto para começar?</h2>
-    <p>Organize seus processos e melhore a produtividade da sua equipe</p>
-    <button (click)="openAuthModal()">Acessar Sistema</button>
-  </div>
-</section>
+  <section class="cta">
+    <div class="cta-content">
+      <h2>Pronto para começar?</h2>
+      <p>Organize seus processos e melhore a produtividade da sua equipe</p>
+      <button mat-raised-button color="primary" (click)="openAuthModal()">Acessar Sistema</button>
+    </div>
+  </section>
 </div>

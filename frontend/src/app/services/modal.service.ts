@@ -4,7 +4,7 @@ import { Injectable, signal, WritableSignal } from '@angular/core';
   providedIn: 'root'
 })
 export class ModalService {
-  private states = new Map<string, WritableSignal<boolean>>();
+  private readonly states = new Map<string, WritableSignal<boolean>>();
 
   ensure(key: string): WritableSignal<boolean> {
     if (!this.states.has(key)) {

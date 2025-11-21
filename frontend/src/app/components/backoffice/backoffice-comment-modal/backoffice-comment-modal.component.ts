@@ -35,7 +35,7 @@ export class BackofficeCommentModalComponent implements AfterViewInit {
 
   constructor(
     private readonly commentService: CommentService,
-    private readonly toastService: ToastService,
+    private readonly toast: ToastService,
     public readonly modal: ModalService
   ) { }
 
@@ -89,7 +89,7 @@ export class BackofficeCommentModalComponent implements AfterViewInit {
       },
       error: () => {
         this.isLoading = false;
-        this.toastService.error('Erro ao carregar comentários');
+        this.toast.error('Erro ao carregar comentários');
       }
     });
   }
@@ -108,10 +108,11 @@ export class BackofficeCommentModalComponent implements AfterViewInit {
           const el = this.listRef()?.nativeElement;
           if (el) el.scrollTop = 0;
         });
-        this.toastService.success('Comentário enviado com sucesso!');
+        this.toast.success('Comentário enviado com sucesso!');
       },
       error: (err) => {
-        this.toastService.error(err.error.message);
+        const message = err?.error?.message || 'Ocorreu um erro inesperado. Tente novamente mais tarde.';
+        this.toast.error(message);
       }
     });
   }
@@ -142,11 +143,12 @@ export class BackofficeCommentModalComponent implements AfterViewInit {
         this.modal.visible('confirm-del-comment').set(false);
         this.selectedComment.set(null);
         this.isLoading = false;
-        this.toastService.success('Comentário excluído com sucesso!');
+        this.toast.success('Comentário excluído com sucesso!');
       },
       error: (err) => {
         this.isLoading = false;
-        this.toastService.error(err.error.message);
+        const message = err?.error?.message || 'Ocorreu um erro inesperado. Tente novamente mais tarde.';
+        this.toast.error(message);
       }
     });
   }

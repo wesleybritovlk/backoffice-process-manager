@@ -1,13 +1,24 @@
-import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { UserService, UserResponse, UserParameters } from '../../../services/api/user.service';
+import { Component, OnInit, signal } from '@angular/core';
+import { MatCardModule } from '@angular/material/card';
+import { MatListModule } from '@angular/material/list';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { UserParameters, UserResponse, UserService } from '../../../services/api/user.service';
+import { ToastService } from '../../../services/toast.service';
 import { IconComponent } from "../../icon/icon.component";
 import { SpinnerComponent } from "../../spinner/spinner.component";
 
 @Component({
   selector: 'app-backoffice-users',
   standalone: true,
-  imports: [CommonModule, IconComponent, SpinnerComponent],
+  imports: [
+    CommonModule,
+    IconComponent,
+    SpinnerComponent,
+    MatPaginatorModule,
+    MatListModule,
+    MatCardModule
+  ],
   templateUrl: './backoffice-users.component.html',
   styleUrl: './backoffice-users.component.scss'
 })
@@ -18,7 +29,10 @@ export class BackofficeUsersComponent implements OnInit {
   pageSize = signal<number>(5);
   isLoading = signal<boolean>(false);
 
-  constructor(private readonly userService: UserService) {}
+  constructor(
+    private readonly userService: UserService,
+    private readonly toast: ToastService
+  ) { }
 
   ngOnInit(): void {
     this.loadUsers();
@@ -39,6 +53,7 @@ export class BackofficeUsersComponent implements OnInit {
       },
       error: () => {
         this.isLoading.set(false);
+        this.toast.error('Ocorreu um erro ao carregar os usuários');
       }
     });
   }

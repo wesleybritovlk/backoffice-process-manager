@@ -4,7 +4,9 @@
         @if (showHeader()) {
         <div class="modal-header">
             <h3>{{ title() }}</h3>
-            <button class="close-btn" (click)="close()">X</button>
+            <button mat-icon-button class="close-btn" (click)="close()">
+                <mat-icon>close</mat-icon>
+            </button>
         </div>
         }
         <div class="modal-body">

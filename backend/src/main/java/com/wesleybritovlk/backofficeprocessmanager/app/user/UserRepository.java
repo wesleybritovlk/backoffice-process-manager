@@ -1,6 +1,6 @@
 package com.wesleybritovlk.backofficeprocessmanager.app.user;
 
-import java.time.ZonedDateTime;
+import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -37,6 +37,6 @@ public interface UserRepository extends JpaRepository<UserEntity, UUID> {
 
     long countByDeletedAtIsNull();
 
-    long countByDeletedAtIsNullAndCreatedAtBetween(ZonedDateTime startDateZdt, ZonedDateTime endDateZdt);
+    long countByDeletedAtIsNullAndCreatedAtBetween(Instant startDateZdt, Instant endDateZdt);
 
 }

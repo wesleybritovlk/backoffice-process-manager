@@ -80,7 +80,7 @@ class GoogleOAuthProvider implements OAuthProvider {
                     accessToken);
             if (response.getStatusCode().is2xxSuccessful() && response.getBody() != null) {
                 val body = response.getBody();
-                log.info("{}",CommonResource.toJsonStr(body));
+                log.info("{}", CommonResource.toJsonStr(body));
                 return Optional.of(new UserInfo(
                         body.get("sub").toString(),
                         body.get("email").toString(),
@@ -128,6 +128,24 @@ class MicrosoftOAuthProvider implements OAuthProvider {
         return urlBuilder.toString();
     }
 
+    private String getAvatarUrl(final HttpEntity<Object> entity) {
+        String avatarUrl = null;
+        try {
+            val photoResponse = restTemplate.exchange(
+                    "https://graph.microsoft.com/v1.0/me/photo/$value",
+                    HttpMethod.GET,
+                    entity,
+                    byte[].class);
+            if (photoResponse.getStatusCode().is2xxSuccessful() && photoResponse.getBody() != null) {
+                val base64 = Base64.getEncoder().encodeToString(photoResponse.getBody());
+                avatarUrl = "data:image/jpeg;base64," + base64;
+            }
+        } catch (Exception e) {
+            log.warn("No profile photo found for Microsoft user: {}", e.getMessage());
+        }
+        return avatarUrl;
+    }
+
     @Override
     public Optional<UserInfo> getUserInfo(String token) {
         try {
@@ -138,23 +156,10 @@ class MicrosoftOAuthProvider implements OAuthProvider {
                     userInfoUri, HttpMethod.GET, entity, Map.class);
             if (response.getStatusCode().is2xxSuccessful() && response.getBody() != null) {
                 val body = response.getBody();
-                log.info("{}",CommonResource.toJsonStr(body));
+                log.info("{}", CommonResource.toJsonStr(body));
                 val email = body.get("mail") != null ? body.get("mail").toString()
                         : body.get("userPrincipalName").toString();
-                String avatarUrl = null;
-                try {
-                    val photoResponse = restTemplate.exchange(
-                            "https://graph.microsoft.com/v1.0/me/photo/$value",
-                            HttpMethod.GET,
-                            entity,
-                            byte[].class);
-                    if (photoResponse.getStatusCode().is2xxSuccessful() && photoResponse.getBody() != null) {
-                        val base64 = Base64.getEncoder().encodeToString(photoResponse.getBody());
-                        avatarUrl = "data:image/jpeg;base64," + base64;
-                    }
-                } catch (Exception e) {
-                    log.warn("No profile photo found for Microsoft user: {}", e.getMessage());
-                }
+                String avatarUrl = getAvatarUrl(entity);
                 return Optional.of(new UserInfo(
                         body.get("id").toString(),
                         email,
@@ -167,4 +172,5 @@ class MicrosoftOAuthProvider implements OAuthProvider {
         }
         return Optional.empty();
     }
+
 }

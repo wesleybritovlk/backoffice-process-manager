@@ -27,8 +27,8 @@ export class BackofficeProcessModalComponent {
   constructor(
     private readonly fb: FormBuilder,
     private readonly processService: ProcessService,
-    private readonly modalService: ModalService,
-    private readonly toastService: ToastService
+    private readonly modal: ModalService,
+    private readonly toast: ToastService
   ) {
     this.createForm = this.fb.group({
       title: ['', Validators.required],
@@ -57,7 +57,7 @@ export class BackofficeProcessModalComponent {
   }
 
   onClose(): void {
-    this.modalService.close('process');
+    this.modal.close('process');
   }
 
   onSubmitCreate(): void {
@@ -65,12 +65,13 @@ export class BackofficeProcessModalComponent {
     this.processService.createProcess(this.createForm.value).subscribe({
       next: () => {
         this.createForm.reset();
-        this.modalService.close('process');
+        this.modal.close('process');
         this.reloadEmit.emit();
-        this.toastService.success('Processo criado com sucesso!');
+        this.toast.success('Processo criado com sucesso!');
       },
       error: (err) => {
-        this.toastService.error(err.error.message);
+        const message = err?.error?.message || 'Ocorreu um erro inesperado. Tente novamente mais tarde.';
+        this.toast.error(message);
       }
     });
   }
@@ -85,12 +86,13 @@ export class BackofficeProcessModalComponent {
     this.processService.updateProcess(body).subscribe({
       next: () => {
         this.updateForm.reset();
-        this.modalService.close('process');
+        this.modal.close('process');
         this.reloadEmit.emit();
-        this.toastService.success('Processo atualizado com sucesso!');
+        this.toast.success('Processo atualizado com sucesso!');
       },
       error: (err) => {
-        this.toastService.error(err.error.message);
+        const message = err?.error?.message || 'Ocorreu um erro inesperado. Tente novamente mais tarde.';
+        this.toast.error(message);
       }
     });
   }
@@ -99,6 +101,6 @@ export class BackofficeProcessModalComponent {
     const id = this.processId();
     if (!id) return;
     this.deleteEmit.emit(id);
-    this.modalService.close('process');
+    this.modal.close('process');
   }
 }

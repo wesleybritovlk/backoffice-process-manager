@@ -79,6 +79,7 @@ class UserPolicyImpl implements UserPolicy {
     public long getCountUsersByDateRange(LocalDate startDate, LocalDate endDate) {
         val startDateZdt = startDate.atStartOfDay(ZONE);
         val endDateZdt = endDate.plusDays(1).atStartOfDay(ZONE).minusNanos(1);
-        return repository.countByDeletedAtIsNullAndCreatedAtBetween(startDateZdt, endDateZdt);
+        return repository.countByDeletedAtIsNullAndCreatedAtBetween(
+                startDateZdt.toInstant(), endDateZdt.toInstant());
     }
 }

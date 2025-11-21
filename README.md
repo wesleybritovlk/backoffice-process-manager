@@ -49,9 +49,9 @@ backoffice-process-manager/
 │   ├── src/                # Componentes, páginas, serviços
 │   ├── angular.json
 │   ├── package.json
+│   ├── nginx.conf          # Configuração para SPA no Nginx
 │   └── Dockerfile
 │
-├── nginx.conf              # Configuração para SPA no Nginx
 ├── docker-compose.yml      # Orquestração dos serviços
 └── README.md
 ```

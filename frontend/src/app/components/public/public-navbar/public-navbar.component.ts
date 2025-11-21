@@ -9,10 +9,10 @@ import { ModalService } from '../../../services/modal.service';
   styleUrl: './public-navbar.component.scss'
 })
 export class PublicNavbarComponent {
-  constructor(private readonly modalService: ModalService) {
+  constructor(private readonly modal: ModalService) {
   }
 
   openAuthModal() {
-    this.modalService.open('auth');
+    this.modal.open('auth');
   }
 }

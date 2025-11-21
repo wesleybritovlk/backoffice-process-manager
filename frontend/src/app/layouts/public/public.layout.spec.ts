@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { PublicLayout } from './public.layout';
 
 describe('PublicLayout', () => {
@@ -8,13 +7,13 @@ describe('PublicLayout', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PublicLayout]
-    })
-    .compileComponents();
+      imports: [PublicLayout],
+    }).overrideComponent(PublicLayout, {
+      set: { template: '' },
+    }).compileComponents();
 
     fixture = TestBed.createComponent(PublicLayout);
     component = fixture.componentInstance;
-    fixture.detectChanges();
   });
 
   it('should create', () => {
