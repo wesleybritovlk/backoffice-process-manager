@@ -1,11 +1,12 @@
 import { Component, OnInit } from '@angular/core';
+import { MatCardModule } from '@angular/material/card';
 import { IconComponent } from "../../components/icon/icon.component";
 import { DashboardService } from '../../services/api/dashboard.service';
 import { ToastService } from '../../services/toast.service';
 
 @Component({
   selector: 'app-backoffice-home',
-  imports: [IconComponent],
+  imports: [IconComponent, MatCardModule],
   templateUrl: './backoffice-home.page.html',
   styleUrl: './backoffice-home.page.scss'
 })
@@ -20,7 +21,7 @@ export class BackofficeHomePage implements OnInit {
 
   constructor(
     private readonly dashboardService: DashboardService,
-    private readonly toastService: ToastService
+    private readonly toast: ToastService
 
   ) { }
 
@@ -34,7 +35,7 @@ export class BackofficeHomePage implements OnInit {
         this.newProcesses = data.new_processes;
         this.newEmployees = data.new_employees;
       },
-      error: () => this.toastService.error('Erro ao carregar dashboard')
+      error: () => this.toast.error('Erro ao carregar dashboard')
     });
   }
 }

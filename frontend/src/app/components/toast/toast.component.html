@@ -2,7 +2,9 @@
     @for (toast of toastService.toasts(); track toast.id) {
     <div class="toast {{ toast.type }}">
         <span>{{ toast.text }}</span>
-        <button (click)="toastService.remove(toast.id)">×</button>
+        <button mat-icon-button class="close-btn" (click)="toastService.remove(toast.id)">
+            <mat-icon>close</mat-icon>
+        </button>
     </div>
     }
 </div>

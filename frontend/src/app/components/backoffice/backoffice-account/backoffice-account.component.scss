@@ -19,7 +19,7 @@
     flex-direction: column;
     gap: var(--spacing-xs);
 
-    label {
+    .label {
       font-weight: 600;
       color: var(--color-text);
     }
@@ -110,7 +110,7 @@
     gap: var(--spacing-sm);
 
     .form-group {
-      label {
+      .label {
         font-size: var(--font-size-sm);
       }
 

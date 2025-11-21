@@ -2,12 +2,12 @@
     <div class="content">
         <form (submit)="save()" class="account-form">
             <div class="form-group">
-                <label>Nome completo</label>
+                <span class="label">Nome completo</span>
                 <input type="text" [(ngModel)]="fullName" name="fullName" required />
             </div>
 
             <div class="form-group">
-                <label>Foto de perfil (apenas JPG)</label>
+                <span class="label">Foto de perfil (apenas JPG)</span>
                 <input type="file" accept=".jpg" (change)="onFileSelected($event)" />
                 @if (imageBase64()) {
                 <img [src]="imageBase64()" alt="Preview" class="preview" />

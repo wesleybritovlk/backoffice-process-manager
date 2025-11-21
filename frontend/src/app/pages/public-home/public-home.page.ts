@@ -1,19 +1,20 @@
 import { Component } from '@angular/core';
 import { IconComponent } from "../../components/icon/icon.component";
 import { ModalService } from '../../services/modal.service';
+import { MatCard } from "@angular/material/card";
 
 @Component({
   selector: 'app-public-home',
-  imports: [IconComponent],
+  imports: [IconComponent, MatCard],
   templateUrl: './public-home.page.html',
   styleUrl: './public-home.page.scss'
 })
 export class PublicHomePage {
-  constructor(private readonly modalService: ModalService) {
+  constructor(private readonly modal: ModalService) {
   }
 
   openAuthModal() {
-    this.modalService.open('auth');
+    this.modal.open('auth');
   }
 
   features = [

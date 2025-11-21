@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { InfoService } from '../../../services/api/info.service';
 
 @Component({
@@ -7,7 +7,7 @@ import { InfoService } from '../../../services/api/info.service';
   templateUrl: './public-footer-info.component.html',
   styleUrl: './public-footer-info.component.scss'
 })
-export class PublicFooterInfoComponent {
+export class PublicFooterInfoComponent implements OnInit {
   readonly infoService = inject(InfoService);
 
   apiStatus = signal('DOWN');

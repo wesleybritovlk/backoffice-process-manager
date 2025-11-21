@@ -119,13 +119,6 @@
 <app-modal [key]="'confirm-del-process'" [title]="'Confirmar remoção'" [showHeader]="true"
   [isModalOpen]="modal.visible('confirm-del-process')()"
   (isModalOpenChange)="modal.visible('confirm-del-process').set($event)" size="sm">
-  <div class="confirm-content">
-    <p>Tem certeza que deseja remover esse processo?</p>
-    <div class="modal-actions">
-      <button type="button" (click)="modal.visible('confirm-del-process').set(false)">Cancelar</button>
-      <button type="button" [disabled]="isLoading()" (click)="confirmDelete()">
-        {{ isLoading() ? 'Removendo...' : 'Remover' }}
-      </button>
-    </div>
-  </div>
+  <app-confirm-delete-modal [target]="'processo'" [isLoading]="isLoading()" (confirm)="confirmDelete()"
+    (cancel)="modal.close('confirm-del-process')"></app-confirm-delete-modal>
 </app-modal>
