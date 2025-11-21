@@ -8,7 +8,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-import java.time.ZonedDateTime;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -59,16 +59,16 @@ class CommentServiceTest {
 
     @Test
     void getOneSuccess() {
-        UserResponse.User user = new UserResponse.User(userId, "user@test.com", "user test", null, ZonedDateTime.now(),
+        UserResponse.User user = new UserResponse.User(userId, "user@test.com", "user test", null, Instant.now(),
                 true);
         when(userPolicy.getUserBySubject("user@test.com")).thenReturn(Optional.of(user));
         CommentEntity entity = new CommentEntity(commentId, processId, userId, "message", null, null,
-                ZonedDateTime.now(), ZonedDateTime.now(), null);
+                Instant.now(), Instant.now(), null);
         when(repository.findByIdAndDeletedAtIsNull(commentId)).thenReturn(Optional.of(entity));
         when(userPolicy.getUserById(userId)).thenReturn(Optional.of(user));
         when(repository.updateSeenAt(commentId, userId)).thenReturn(1);
         CommentResponse.Comment response = new CommentResponse.Comment(commentId.toString(), processId, userId,
-                "user test", "message", null, null, null, ZonedDateTime.now(), ZonedDateTime.now(), true);
+                "user test", "message", null, null, null, Instant.now(), Instant.now(), true);
         when(mapper.toResponse(entity, "user test", null, true)).thenReturn(response);
         CommentResponse.Comment result = service.getOne(auth, commentId);
         assertEquals(commentId.toString(), result.id());
@@ -79,16 +79,16 @@ class CommentServiceTest {
     void getAllSuccess() {
         CommentRequest.Page request = new CommentRequest.Page(0, 10, org.springframework.data.domain.Sort.Direction.ASC,
                 processId);
-        UserResponse.User user = new UserResponse.User(userId, "user@test.com", "user test", null, ZonedDateTime.now(),
+        UserResponse.User user = new UserResponse.User(userId, "user@test.com", "user test", null, Instant.now(),
                 true);
         when(userPolicy.getUserBySubject("user@test.com")).thenReturn(Optional.of(user));
         CommentEntity entity = new CommentEntity(commentId, processId, userId, "message", null, null,
-                ZonedDateTime.now(), ZonedDateTime.now(), null);
+                Instant.now(), Instant.now(), null);
         Page<CommentEntity> page = new PageImpl<>(List.of(entity));
         when(repository.findComments(any(Pageable.class), eq(processId))).thenReturn(page);
         when(userPolicy.getUserById(userId)).thenReturn(Optional.of(user));
         CommentResponse.Comment response = new CommentResponse.Comment(commentId.toString(), processId, userId,
-                "user test", "message", null, null, null, ZonedDateTime.now(), ZonedDateTime.now(), true);
+                "user test", "message", null, null, null, Instant.now(), Instant.now(), true);
         when(mapper.toResponse(entity, "user test", null, true)).thenReturn(response);
         Page<CommentResponse.Comment> result = service.getAll(auth, request);
         assertEquals(1, result.getTotalElements());
@@ -98,18 +98,18 @@ class CommentServiceTest {
     @Test
     void updateSuccess() {
         CommentRequest.Update request = new CommentRequest.Update(commentId, "new message");
-        UserResponse.User user = new UserResponse.User(userId, "user@test.com", "user test", null, ZonedDateTime.now(),
+        UserResponse.User user = new UserResponse.User(userId, "user@test.com", "user test", null, Instant.now(),
                 true);
         when(userPolicy.getUserBySubject("user@test.com")).thenReturn(Optional.of(user));
         CommentEntity entity = new CommentEntity(commentId, processId, userId, "message", null, null,
-                ZonedDateTime.now(), ZonedDateTime.now(), null);
+                Instant.now(), Instant.now(), null);
         when(repository.findByIdAndDeletedAtIsNull(commentId)).thenReturn(Optional.of(entity));
         CommentEntity updatedEntity = new CommentEntity(commentId, processId, userId, "new message", null, null,
-                ZonedDateTime.now(), ZonedDateTime.now(), null);
+                Instant.now(), Instant.now(), null);
         when(mapper.toEntity(entity, request)).thenReturn(updatedEntity);
         when(repository.saveAndFlush(updatedEntity)).thenReturn(updatedEntity);
         CommentResponse.Comment response = new CommentResponse.Comment(commentId.toString(), processId, userId,
-                "user test", "new message", null, null, null, ZonedDateTime.now(), ZonedDateTime.now(), true);
+                "user test", "new message", null, null, null, Instant.now(), Instant.now(), true);
         when(mapper.toResponse(updatedEntity, "user test", null, true)).thenReturn(response);
         CommentResponse.Comment result = service.update(auth, request);
         assertEquals("new message", result.message());
@@ -117,7 +117,7 @@ class CommentServiceTest {
 
     @Test
     void deleteSuccess() {
-        UserResponse.User user = new UserResponse.User(userId, "user@test.com", "user test", null, ZonedDateTime.now(),
+        UserResponse.User user = new UserResponse.User(userId, "user@test.com", "user test", null, Instant.now(),
                 true);
         when(userPolicy.getUserBySubject("user@test.com")).thenReturn(Optional.of(user));
         when(repository.existsByIdAndCreatedByAndDeletedAtIsNull(commentId, userId)).thenReturn(true);
@@ -127,7 +127,7 @@ class CommentServiceTest {
 
     @Test
     void deleteNotFound() {
-        UserResponse.User user = new UserResponse.User(userId, "user@test.com", "user test", null, ZonedDateTime.now(),
+        UserResponse.User user = new UserResponse.User(userId, "user@test.com", "user test", null, Instant.now(),
                 true);
         when(userPolicy.getUserBySubject("user@test.com")).thenReturn(Optional.of(user));
         when(repository.existsByIdAndCreatedByAndDeletedAtIsNull(commentId, userId)).thenReturn(false);
@@ -136,7 +136,7 @@ class CommentServiceTest {
 
     @Test
     void deleteFailed() {
-        UserResponse.User user = new UserResponse.User(userId, "user@test.com", "user test", null, ZonedDateTime.now(),
+        UserResponse.User user = new UserResponse.User(userId, "user@test.com", "user test", null, Instant.now(),
                 true);
         when(userPolicy.getUserBySubject("user@test.com")).thenReturn(Optional.of(user));
         when(repository.existsByIdAndCreatedByAndDeletedAtIsNull(commentId, userId)).thenReturn(true);
