@@ -1,6 +1,6 @@
 package com.wesleybritovlk.backofficeprocessmanager.app.process;
 
-import java.time.ZonedDateTime;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -37,7 +37,7 @@ public interface ProcessRepository extends JpaRepository<ProcessEntity, UUID> {
 
         long countByDeletedAtIsNull();
 
-        long countByDeletedAtIsNullAndCreatedAtBetween(ZonedDateTime startDateZdt, ZonedDateTime endDateZdt);
+        long countByDeletedAtIsNullAndCreatedAtBetween(Instant startDateZdt, Instant endDateZdt);
 
         long countByDeletedAtIsNullAndStatus(ProcessEnum.Status status);
 }

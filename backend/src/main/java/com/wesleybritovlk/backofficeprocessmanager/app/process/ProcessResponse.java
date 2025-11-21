@@ -1,6 +1,6 @@
 package com.wesleybritovlk.backofficeprocessmanager.app.process;
 
-import java.time.ZonedDateTime;
+import java.time.Instant;
 import java.util.UUID;
 
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
@@ -21,7 +21,7 @@ public interface ProcessResponse {
             String description,
             ProcessEnum.Status status,
             ProcessEnum.Urgency urgency,
-            ZonedDateTime createdAt,
-            ZonedDateTime updatedAt) {
+            Instant createdAt,
+            Instant updatedAt) {
     }
 }

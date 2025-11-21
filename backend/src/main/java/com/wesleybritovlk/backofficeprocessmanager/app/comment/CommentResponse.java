@@ -1,6 +1,6 @@
 package com.wesleybritovlk.backofficeprocessmanager.app.comment;
 
-import java.time.ZonedDateTime;
+import java.time.Instant;
 import java.util.UUID;
 
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
@@ -19,9 +19,9 @@ public interface CommentResponse {
             String message,
             UUID repliedTo,
             String repliedToName,
-            ZonedDateTime seenAt,
-            ZonedDateTime createdAt,
-            ZonedDateTime updatedAt,
+            Instant seenAt,
+            Instant createdAt,
+            Instant updatedAt,
             boolean itsMe) {
     }
 }
