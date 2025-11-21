@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.anyMap;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.when;
 
 import java.util.Optional;
@@ -14,6 +16,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
@@ -133,6 +136,66 @@ class AuthServiceTest {
         when(oauthService.getUserInfo(OAuthProvider.Provider.GOOGLE, "badToken")).thenReturn(Optional.empty());
 
         assertThrows(ResponseStatusException.class, () -> authService.socialAuthenticate(socialRequest));
+    }
+
+    @Test
+    void testProviderNullThrowsBadRequest() {
+        AuthRequest.Social request = new AuthRequest.Social(null, "token");
+        ResponseStatusException ex = assertThrows(ResponseStatusException.class,
+                () -> authService.socialAuthenticate(request));
+        assertEquals(HttpStatus.BAD_REQUEST, ex.getStatusCode());
+    }
+
+    @Test
+    void testInvalidTokenThrowsUnauthorized() {
+        AuthRequest.Social request = new AuthRequest.Social(OAuthProvider.Provider.GOOGLE, "invalid-token");
+        when(oauthService.getUserInfo(request.provider(), request.token())).thenReturn(Optional.empty());
+
+        ResponseStatusException ex = assertThrows(ResponseStatusException.class,
+                () -> authService.socialAuthenticate(request));
+        assertEquals(HttpStatus.UNAUTHORIZED, ex.getStatusCode());
+    }
+
+    @Test
+    void testExistingUserTriggersLogin() {
+        var socialRequest = new AuthRequest.Social(OAuthProvider.Provider.GOOGLE, "token123");
+        var userInfo = new OAuthProvider.UserInfo("id1", "user@test.com", "User Test", null,
+                OAuthProvider.Provider.GOOGLE);
+        var signUpRequest = new AuthRequest.SignUp("User Test", "user@test.com", "id1", null,
+                OAuthProvider.Provider.GOOGLE);
+        var auth = new UserResponse.Auth("user@test.com", "encodedPass");
+
+        when(oauthService.getUserInfo(socialRequest.provider(), socialRequest.token()))
+                .thenReturn(Optional.of(userInfo));
+        when(mapper.toSignUpRequest(userInfo)).thenReturn(signUpRequest);
+        when(userPolicy.getAuth(signUpRequest.email())).thenReturn(Optional.of(auth));
+        AuthResponse expectedResponse = new AuthResponse("token123", 1800L);
+        AuthServiceImpl spyService = spy(authService);
+        doReturn(expectedResponse).when(spyService).login(signUpRequest);
+
+        AuthResponse response = spyService.socialAuthenticate(socialRequest);
+
+        assertEquals(expectedResponse, response);
+    }
+
+    @Test
+    void testNewUserTriggersRegister() {
+        AuthRequest.Social request = new AuthRequest.Social(OAuthProvider.Provider.GOOGLE, "valid-token");
+        var userInfo = new OAuthProvider.UserInfo("id1", "user@test.com", "User Test", null,
+                OAuthProvider.Provider.GOOGLE);
+        var signUpRequest = new AuthRequest.SignUp("User Test", "user@test.com", "id1", null,
+                OAuthProvider.Provider.GOOGLE);
+
+        when(oauthService.getUserInfo(request.provider(), request.token())).thenReturn(Optional.of(userInfo));
+        when(mapper.toSignUpRequest(userInfo)).thenReturn(signUpRequest);
+        when(userPolicy.getAuth(signUpRequest.email())).thenReturn(Optional.empty());
+        AuthResponse expectedResponse = new AuthResponse("token123", 1800L);
+        AuthServiceImpl spyService = spy(authService);
+        doReturn(expectedResponse).when(spyService).register(signUpRequest);
+
+        AuthResponse response = spyService.socialAuthenticate(request);
+
+        assertEquals(expectedResponse, response);
     }
 
     @Test

@@ -47,6 +47,18 @@ class AppServiceImplTest {
     @Test
     void testGet_withDatabaseDown() throws Exception {
         when(dataSource.getConnection()).thenThrow(new RuntimeException("DB error"));
+        HttpServletRequest request = mock(HttpServletRequest.class);
+        when(request.getRequestURL()).thenReturn(new StringBuffer("http://localhost:8080/"));
+        AppResponse response = service.get(request);
+        assertEquals("DOWN", response.database());
+        assertEquals("UP", response.api());
+    }
+
+    @Test
+    void testGet_withDatabaseDownInsideAsyncCatch() throws Exception {
+        Connection connection = mock(Connection.class);
+        when(dataSource.getConnection()).thenReturn(connection);
+        doThrow(new RuntimeException("DB close error")).when(connection).close();
 
         HttpServletRequest request = mock(HttpServletRequest.class);
         when(request.getRequestURL()).thenReturn(new StringBuffer("http://localhost:8080/"));
@@ -54,6 +66,7 @@ class AppServiceImplTest {
         AppResponse response = service.get(request);
 
         assertEquals("DOWN", response.database());
-        assertEquals("UP", response.api()); // API sempre UP
+        assertEquals("UP", response.api());
     }
+
 }

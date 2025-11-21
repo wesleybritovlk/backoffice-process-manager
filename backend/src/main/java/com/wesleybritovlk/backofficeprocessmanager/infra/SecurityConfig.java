@@ -48,7 +48,7 @@ public class SecurityConfig {
     private final AccessDeniedFilter accessDeniedFilter;
     private final PublicWhitelistBearerTokenResolver bearerTokenResolver;
 
-    public static final String[] WHITE_LIST = {
+    protected static final String[] WHITE_LIST = {
             "/",
             "/api/v1/auth/login",
             "/api/v1/auth/register",

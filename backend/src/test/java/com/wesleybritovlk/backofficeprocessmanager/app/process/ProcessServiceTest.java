@@ -195,4 +195,27 @@ class ProcessServiceTest {
                                 List.of(ProcessEnum.Status.OPEN, ProcessEnum.Status.CANCELLED))).thenReturn(false);
                 assertThrows(ResponseStatusException.class, () -> service.delete(auth, processId));
         }
+
+        @Test
+        void deleteFailsWhenSoftDeleteReturnsZero() {
+                UserResponse.User user = new UserResponse.User(
+                                processId,
+                                "user@test.com",
+                                "user test",
+                                null,
+                                Instant.now(),
+                                false);
+
+                when(userPolicy.getUserBySubject("user-subject")).thenReturn(Optional.of(user));
+                when(repository.existsByIdAndDeletedAtIsNullAndStatusIn(
+                                processId,
+                                List.of(ProcessEnum.Status.OPEN, ProcessEnum.Status.CANCELLED))).thenReturn(true);
+                when(repository.softDelete(processId, user.id())).thenReturn(0);
+
+                ResponseStatusException ex = assertThrows(ResponseStatusException.class,
+                                () -> service.delete(auth, processId));
+
+                assertEquals("500 INTERNAL_SERVER_ERROR \"Failed to delete process\"", ex.getMessage());
+        }
+
 }
