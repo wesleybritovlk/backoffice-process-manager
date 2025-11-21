@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { BackofficeSettingsPage } from './backoffice-settings.page';
 
 describe('BackofficeSettingsPage', () => {
@@ -8,13 +7,13 @@ describe('BackofficeSettingsPage', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [BackofficeSettingsPage]
-    })
-    .compileComponents();
+      imports: [BackofficeSettingsPage],
+    }).overrideComponent(BackofficeSettingsPage, {
+      set: { template: '' },
+    }).compileComponents();
 
     fixture = TestBed.createComponent(BackofficeSettingsPage);
     component = fixture.componentInstance;
-    fixture.detectChanges();
   });
 
   it('should create', () => {

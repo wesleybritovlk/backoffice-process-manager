@@ -2,11 +2,9 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { map, Observable, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { AutoRefreshService } from './auto-refresh.service';
 import { Response } from './common.response';
 import { TokenService } from './token.service';
-import { AutoRefreshService } from './auto-refresh.service';
-
-
 
 export interface AuthResponse {
   access_token: string;
